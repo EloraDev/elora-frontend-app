@@ -14,6 +14,13 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { Button } from "../../../components/ui/button";
+import {
+  DashboardPanel,
+  MetricCard,
+  MiniMetric,
+  ProgressRow,
+  TreatmentRoutineCard,
+} from "../../../components/dashboard";
 
 export const DashboardHomePage = () => {
   const { user } = useAuth();
@@ -130,43 +137,41 @@ export const DashboardHomePage = () => {
       </section>
 
       <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-        <StatCard
+        <MetricCard
           title="AI Diagnoses"
           value={stats.totalDiagnoses}
           icon={Activity}
           caption="+1 this week"
-          color="bg-[#3A9BA5]/10 text-[#2A7B85]"
+          iconClassName="bg-[#3A9BA5]/10 text-[#2A7B85]"
         />
-        <StatCard
+        <MetricCard
           title="Upcoming"
           value={stats.upcomingAppointments}
           icon={Clock}
           caption="Next in 6 days"
-          color="bg-[#E4B68A]/15 text-(--color-brown-dark)"
+          iconClassName="bg-[#E4B68A]/15 text-(--color-brown-dark)"
         />
-        <StatCard
+        <MetricCard
           title="Completed"
           value={stats.completedConsultations}
           icon={CheckCircle2}
           caption="2 of 3 visits"
-          color="bg-emerald-50 text-emerald-700"
+          iconClassName="bg-emerald-50 text-emerald-700"
         />
-        <StatCard
+        <MetricCard
           title="Pending Review"
           value={stats.pendingReviews}
           icon={ClipboardList}
           caption="Awaiting notes"
-          color="bg-blue-50 text-blue-700"
+          iconClassName="bg-blue-50 text-blue-700"
         />
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3 lg:gap-6">
         <div className="space-y-5 lg:col-span-2 lg:space-y-6">
-          <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
-            <div className="mb-5 flex items-center justify-between gap-3">
-              <h2 className="text-lg font-semibold text-(--color-gray-darker)">
-                Upcoming Appointment
-              </h2>
+          <DashboardPanel
+            title="Upcoming Appointment"
+            action={
               <Button
                 variant="ghost"
                 size="sm"
@@ -176,8 +181,8 @@ export const DashboardHomePage = () => {
                 View All
                 <ArrowRight className="ml-1 h-4 w-4" />
               </Button>
-            </div>
-
+            }
+          >
             <div className="grid gap-4 rounded-xl border border-[#3A9BA5]/10 bg-[#EFF8F9] p-4 sm:grid-cols-[auto_1fr_auto] sm:items-center">
               <div className="h-14 w-14 overflow-hidden rounded-full bg-white ring-4 ring-white">
                 <img
@@ -212,43 +217,40 @@ export const DashboardHomePage = () => {
                 Join Call
               </Button>
             </div>
-          </section>
+          </DashboardPanel>
 
-          <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
-            <div className="mb-5 flex items-center justify-between gap-3">
-              <h2 className="text-lg font-semibold text-(--color-gray-darker)">
-                Active Treatment Plan
-              </h2>
+          <DashboardPanel
+            title="Active Treatment Plan"
+            action={
               <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                 On track
               </span>
-            </div>
-
+            }
+          >
             <div className="grid gap-3 md:grid-cols-2">
-              <TreatmentItem
+              <TreatmentRoutineCard
                 title="Morning Routine"
                 items={["Cleanser", "Vitamin C Serum", "Sunscreen SPF 50"]}
                 time="8:00 AM"
                 icon={ShieldCheck}
               />
-              <TreatmentItem
+              <TreatmentRoutineCard
                 title="Evening Routine"
                 items={["Cleanser", "Tretinoin 0.05%", "Moisturizer"]}
                 time="10:00 PM"
                 icon={Droplets}
               />
             </div>
-          </section>
+          </DashboardPanel>
         </div>
 
         <div className="space-y-5 lg:space-y-6">
-          <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
-            <div className="mb-5 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-(--color-gray-darker)">
-                Care Snapshot
-              </h2>
+          <DashboardPanel
+            title="Care Snapshot"
+            action={
               <Stethoscope className="h-5 w-5 text-[#3A9BA5]" />
-            </div>
+            }
+          >
             <div className="space-y-4">
               <div className="rounded-xl bg-(--color-gray-darker) p-4 text-white">
                 <p className="text-sm text-white/70">Latest AI assessment</p>
@@ -262,13 +264,9 @@ export const DashboardHomePage = () => {
                 <MiniMetric label="Skin log" value="5 days" />
               </div>
             </div>
-          </section>
+          </DashboardPanel>
 
-          <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
-            <h2 className="mb-5 text-lg font-semibold text-(--color-gray-darker)">
-              Recent Activity
-            </h2>
-
+          <DashboardPanel title="Recent Activity">
             <div className="space-y-1">
               {recentActivity.map((activity) => {
                 const Icon = activity.icon;
@@ -297,116 +295,9 @@ export const DashboardHomePage = () => {
                 );
               })}
             </div>
-          </section>
+          </DashboardPanel>
         </div>
       </div>
-    </div>
-  );
-};
-
-// Reusable Stat Card Component
-interface StatCardProps {
-  title: string;
-  value: number;
-  icon: React.ComponentType<{ className?: string }>;
-  caption: string;
-  color: string;
-}
-
-const StatCard = ({ title, value, icon: Icon, caption, color }: StatCardProps) => {
-  return (
-    <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-md md:p-5">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="mb-2 text-xs font-medium text-(--color-slate) md:text-sm">
-            {title}
-          </p>
-          <p className="text-2xl font-bold text-(--color-gray-darker) md:text-3xl">
-            {value}
-          </p>
-          <p className="mt-2 text-xs text-(--color-gray-blue)">{caption}</p>
-        </div>
-        <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg md:h-11 md:w-11 ${color}`}
-        >
-          <Icon className="h-5 w-5 md:h-5 md:w-5" />
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// Reusable Treatment Item Component
-interface TreatmentItemProps {
-  title: string;
-  items: string[];
-  time: string;
-  icon: React.ComponentType<{ className?: string }>;
-}
-
-const TreatmentItem = ({ title, items, time, icon: Icon }: TreatmentItemProps) => {
-  return (
-    <div className="rounded-xl border border-gray-100 bg-(--color-cream) p-4">
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#3A9BA5]">
-            <Icon className="h-4 w-4" />
-          </div>
-          <h3 className="font-medium text-(--color-gray-darker)">{title}</h3>
-        </div>
-        <span className="shrink-0 rounded-full bg-white px-2 py-1 text-xs text-(--color-slate)">
-          {time}
-        </span>
-      </div>
-      <ul className="space-y-1">
-        {items.map((item, index) => (
-          <li
-            key={index}
-            className="flex items-center gap-2 text-sm text-(--color-slate)"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#3A9BA5]" />
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-};
-
-interface ProgressRowProps {
-  label: string;
-  value: number;
-}
-
-const ProgressRow = ({ label, value }: ProgressRowProps) => {
-  return (
-    <div>
-      <div className="mb-1.5 flex items-center justify-between gap-3 text-xs">
-        <span className="font-medium text-(--color-slate-dark)">{label}</span>
-        <span className="text-(--color-brown)">{value}%</span>
-      </div>
-      <div className="h-2 overflow-hidden rounded-full bg-white">
-        <div
-          className="h-full rounded-full bg-[#3A9BA5]"
-          style={{ width: `${value}%` }}
-        />
-      </div>
-    </div>
-  );
-};
-
-interface MiniMetricProps {
-  label: string;
-  value: string;
-}
-
-const MiniMetric = ({ label, value }: MiniMetricProps) => {
-  return (
-    <div className="rounded-xl bg-gray-50 p-3">
-      <p className="text-xs text-(--color-slate)">{label}</p>
-      <p className="mt-1 text-lg font-bold text-(--color-gray-darker)">
-        {value}
-      </p>
     </div>
   );
 };

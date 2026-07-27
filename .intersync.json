@@ -1,15 +1,26 @@
 {
   "provider": "openai",
   "apiKeyEnv": "OPENAI_API_KEY",
-  "fallback": "ollama",
+  "fallback": "",
   "modes": [
     "study"
   ],
   "study": {
-    "output": "intersync-frontend/src/data/modules.js",
+    "output": "src/data/modules.js",
     "sourceGlobs": [
-      "sona-backend/**/*.go",
-      "sona-backend/db/**"
+      "src/**/*",
+      "app/**/*",
+      "pages/**/*",
+      "components/**/*",
+      "lib/**/*",
+      "public/**/*",
+      "package.json",
+      "package-lock.json",
+      "pnpm-lock.yaml",
+      "yarn.lock",
+      "vite.config.*",
+      "next.config.*",
+      "tsconfig*.json"
     ]
   },
   "anthropic": {
