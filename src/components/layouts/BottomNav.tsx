@@ -48,7 +48,7 @@ export const BottomNav = ({ className }: BottomNavProps) => {
   return (
     <nav
       className={cn(
-        "fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 safe-area-inset-bottom z-50",
+        "safe-area-inset-bottom fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white/95 shadow-[0_-8px_30px_rgba(15,23,42,0.08)] backdrop-blur",
         className
       )}
     >
@@ -62,22 +62,22 @@ export const BottomNav = ({ className }: BottomNavProps) => {
               key={item.href}
               to={item.href}
               className={cn(
-                "flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-lg flex-1 max-w-[80px] transition-all",
+                "flex max-w-[80px] flex-1 flex-col items-center justify-center gap-1 rounded-lg px-2 py-2 transition-all",
                 active
-                  ? "text-(--color-brown-dark)"
+                  ? "bg-[#3A9BA5]/10 text-[#2A7B85]"
                   : "text-(--color-slate)"
               )}
             >
               <Icon
                 className={cn(
-                  "w-5 h-5 shrink-0",
-                  active && "text-[#E4B68A]"
+                  "h-5 w-5 shrink-0",
+                  active && "text-[#2A7B85]"
                 )}
               />
               <span
                 className={cn(
                   "text-[10px] font-medium",
-                  active && "text-(--color-brown-dark)"
+                  active && "text-[#2A7B85]"
                 )}
               >
                 {item.name}
@@ -89,4 +89,3 @@ export const BottomNav = ({ className }: BottomNavProps) => {
     </nav>
   );
 };
-

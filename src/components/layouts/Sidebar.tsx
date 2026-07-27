@@ -59,12 +59,12 @@ export const Sidebar = ({ user, className }: SidebarProps) => {
   return (
     <aside
       className={cn(
-        "w-64 lg:w-72 min-h-screen bg-white border-r border-gray-200 flex flex-col",
+        "sticky top-0 h-screen w-64 flex-col border-r border-gray-200 bg-white lg:w-72",
         className
       )}
     >
       {/* Logo */}
-      <div className="p-6 border-b border-gray-200">
+      <div className="border-b border-gray-100 p-6">
         <Link to="/dashboard" className="flex items-center gap-2">
           <img
             src="/img/icons/elora-logo.svg"
@@ -76,9 +76,9 @@ export const Sidebar = ({ user, className }: SidebarProps) => {
 
       {/* User Profile Section */}
       {user && (
-        <div className="p-6 border-b border-gray-200">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-(--color-peach-lightest) flex items-center justify-center overflow-hidden">
+        <div className="border-b border-gray-100 p-4">
+          <div className="flex items-center gap-3 rounded-xl bg-[#F7F8FA] p-3">
+            <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-[#3A9BA5]/10">
               <span className="text-lg font-semibold text-(--color-brown)">
                 {user.first_name?.[0]}
                 {user.last_name?.[0]}
@@ -97,7 +97,7 @@ export const Sidebar = ({ user, className }: SidebarProps) => {
       )}
 
       {/* Navigation */}
-      <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+      <nav className="flex-1 space-y-1 overflow-y-auto p-4">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.href);
@@ -107,9 +107,9 @@ export const Sidebar = ({ user, className }: SidebarProps) => {
               key={item.href}
               to={item.href}
               className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all",
+                "flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all",
                 active
-                  ? "bg-[#E4B68A]/10 text-(--color-brown-dark)"
+                  ? "bg-[#3A9BA5]/10 text-[#2A7B85] shadow-sm shadow-[#3A9BA5]/5"
                   : "text-(--color-slate) hover:bg-gray-50 hover:text-(--color-gray-darker)"
               )}
             >
@@ -121,10 +121,10 @@ export const Sidebar = ({ user, className }: SidebarProps) => {
       </nav>
 
       {/* Logout Button */}
-      <div className="p-4 border-t border-gray-200">
+      <div className="border-t border-gray-100 p-4">
         <button
           onClick={() => logout()}
-          className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-(--color-slate) hover:bg-red-50 hover:text-red-600 transition-all w-full"
+          className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-(--color-slate) transition-all hover:bg-red-50 hover:text-red-600"
         >
           <LogOut className="w-5 h-5 shrink-0" />
           <span>Logout</span>
@@ -133,4 +133,3 @@ export const Sidebar = ({ user, className }: SidebarProps) => {
     </aside>
   );
 };
-
