@@ -1,25 +1,34 @@
 {
-  "provider": "openai",
+  "provider": "cloud",
   "apiKeyEnv": "OPENAI_API_KEY",
   "fallback": "",
   "modes": [
-    "study"
+    "study",
+    "docs"
   ],
+  "cloud": {
+    "tokenEnv": "INTERSYNC_CLOUD_TOKEN",
+    "baseURL": "https://intersync-api.favoursunday.dev",
+    "upload": true
+  },
   "study": {
     "output": "src/data/modules.js",
     "sourceGlobs": [
       "src/**/*",
-      "app/**/*",
-      "pages/**/*",
-      "components/**/*",
-      "lib/**/*",
       "public/**/*",
       "package.json",
-      "package-lock.json",
-      "pnpm-lock.yaml",
-      "yarn.lock",
       "vite.config.*",
-      "next.config.*",
+      "tsconfig*.json"
+    ]
+  },
+  "docs": {
+    "output": ".intersync/docs.js",
+    "sourceGlobs": [
+      "src/**/*",
+      "public/**/*",
+      "package.json",
+      "README.md",
+      "vite.config.*",
       "tsconfig*.json"
     ]
   },

@@ -1,3 +1,5 @@
 {
-  "lastSha": "23ad56c408b3c87e776fcf8a5c29a606d127e9dc"
+  "branches": {
+    "staging": "c8f62a91b669c86d2a4651423041b63462f06f02"
+  }
 }

@@ -1,0 +1,1264 @@
+{
+  "updatedAt": "2026-12-26T13:20:30Z",
+  "entries": {
+    "": {
+      "branch": "staging",
+      "to": "c8f62a91b669c86d2a4651423041b63462f06f02",
+      "generatedAt": "2026-12-26T13:20:18Z",
+      "subjects": [
+        "feat(staging): add pre-signup onboarding, Gate G3 AI consent, Feed, Clinician Review, and B2B Connect",
+        "Add dashboard component pattern",
+        "test intersync",
+        "fixed build errors",
+        "added new screens",
+        "updated waitlist",
+        "fixed absolute position",
+        "reduced by 3vh",
+        "increased by 5vh",
+        "updated screen size",
+        "fixed wailist page",
+        "feat: add responsive design to landing page components",
+        "remove src from config",
+        "updated config files",
+        "fixed build error",
+        "added wrangler",
+        "finished waitlist page",
+        "feat: add get started section and footer component",
+        "feat: add How It Works, Booking, and AI Capabilities sections",
+        "feat: add AI showcase section with analysis card component",
+        "feat: implement new landing page design",
+        "feat: add prettier and tailwindcss plugin, update styles across components",
+        "feat: add landing page",
+        "added new pages",
+        "added readme",
+        "first commit"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "status": "added",
+          "additions": 68,
+          "deletions": 0,
+          "patch": "diff --git a/README.md b/README.md\nnew file mode 100644\nindex 0000000..12abe96\n--- /dev/null\n+++ b/README.md\n@@ -0,0 +1,68 @@\n+# Elora PWA\n+\n+Elora is a Progressive Web App (PWA) for AI-powered skin analysis and diagnosis. Users can upload or capture a photo of their skin, describe their symptoms, and receive an instant AI-driven analysis. Elora is designed for accessibility, privacy, and ease of use, and works seamlessly on both desktop and mobile devices.\n+\n+## Features\n+\n+- **AI Skin Analysis:** Upload or take a photo and describe symptoms to get an instant AI-powered diagnosis.\n+- **Symptom Input:** Add symptoms manually or with quick-add buttons.\n+- **Step-by-Step Feedback:** See real-time progress as your data is analyzed.\n+- **Modern UI:** Clean, responsive design with accessibility in mind.\n+- **Medical Disclaimer:** Results are informational and not a substitute for professional medical advice.\n+\n+## Getting Started\n+\n+### 1. Clone the Repository\n+\n+```sh\n+git clone \u003crepo-url\u003e\n+cd elora-pwa\n+```\n+\n+### 2. Install Dependencies\n+\n+```sh\n+pnpm install\n+```\n+\n+### 3. Start the Development Server\n+\n+```sh\n+pnpm dev\n+```\n+\n+The app will be available at [http://localhost:5173](http://localhost:5173) (or the port shown in your terminal).\n+\n+### 4. Build for Production\n+\n+```sh\n+pnpm build\n+```\n+\n+The production-ready files will be in the `dist/` directory.\n+\n+### 5. Preview the Production Build\n+\n+```sh\n+pnpm preview\n+```\n+\n+## Project Structure\n+\n+- `src/components/` — UI components, including the scan screen and result display\n+- `src/features/diagnosis/` — Diagnosis logic, API calls, and types\n+- `src/stores/` — State management (e.g., for diagnosis results)\n+- `src/lib/` — API client and configuration\n+\n+## Configuration\n+\n+- API endpoint and other settings are managed in `src/lib/config.ts`.\n+- Authentication tokens are stored in local storage under the key defined in `src/constants.ts`.\n+\n+## Disclaimer\n+\n+**Elora is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider with any questions you may have regarding a medical condition.**\n+\n+---\n+\n+For questions or contributions, please open an issue or pull request on the repository."
+        },
+        {
+          "path": "package.json",
+          "status": "added",
+          "additions": 73,
+          "deletions": 0,
+          "patch": "diff --git a/package.json b/package.json\nnew file mode 100644\nindex 0000000..0d04dd0\n--- /dev/null\n+++ b/package.json\n@@ -0,0 +1,73 @@\n+{\n+  \"name\": \"elora-pwa\",\n+  \"private\": true,\n+  \"version\": \"0.0.0\",\n+  \"type\": \"module\",\n+  \"scripts\": {\n+    \"clean\": \"git clean -xdf .cache .turbo dist node_modules\",\n+    \"dev\": \"vite\",\n+    \"dev:staging\": \"vite --mode staging\",\n+    \"build\": \"tsc -b \u0026\u0026 vite build\",\n+    \"build:staging\": \"tsc -b \u0026\u0026 vite build --mode staging\",\n+    \"lint\": \"eslint .\",\n+    \"preview\": \"vite preview\",\n+    \"routes:gen\": \"tsr generate\",\n+    \"routes:watch\": \"tsr watch\",\n+    \"generate-routes\": \"vite --mode generate-routes\"\n+  },\n+  \"dependencies\": {\n+    \"@hookform/resolvers\": \"^5.2.2\",\n+    \"@radix-ui/react-checkbox\": \"^1.3.2\",\n+    \"@radix-ui/react-dialog\": \"^1.1.15\",\n+    \"@radix-ui/react-label\": \"^2.1.7\",\n+    \"@radix-ui/react-progress\": \"^1.1.7\",\n+    \"@radix-ui/react-select\": \"^2.2.5\",\n+    \"@radix-ui/react-separator\": \"^1.1.7\",\n+    \"@radix-ui/react-slot\": \"^1.2.3\",\n+    \"@radix-ui/react-switch\": \"^1.2.5\",\n+    \"@radix-ui/react-tabs\": \"^1.1.12\",\n+    \"@sentry/react\": \"^9.38.0\",\n+    \"@tailwindcss/postcss\": \"^4.1.11\",\n+    \"@tailwindcss/vite\": \"^4.1.11\",\n+    \"@tanstack/react-query\": \"^5.83.0\",\n+    \"@tanstack/react-query-devtools\": \"^5.83.0\",\n+    \"@tanstack/react-router\": \"^1.127.3\",\n+    \"class-variance-authority\": \"^0.7.1\",\n+    \"clsx\": \"^2.1.1\",\n+    \"googleapis\": \"^166.0.0\",\n+    \"lucide-react\": \"^0.525.0\",\n+    \"react\": \"^19.1.0\",\n+    \"react-dom\": \"^19.1.0\",\n+    \"react-hook-form\": \"^7.65.0\",\n+    \"react-router-dom\": \"^7.6.3\",\n+    \"sonner\": \"^2.0.6\",\n+    \"tailwind-merge\": \"^3.3.1\",\n+    \"wrangler\": \"^4.47.0\",\n+    \"zod\": \"^4.0.5\",\n+    \"zustand\": \"^5.0.6\"\n+  },\n+  \"devDependencies\": {\n+    \"@eslint/js\": \"^9.30.1\",\n+    \"@tanstack/router-cli\": \"^1.127.8\",\n+    \"@tanstack/router-devtools\": \"^1.127.8\",\n+    \"@types/react\": \"^19.1.8\",\n+    \"@types/react-dom\": \"^19.1.6\",\n+    \"@types/serviceworker\": \"^0.0.141\",\n+    \"@vitejs/plugin-react\": \"^4.6.0\",\n+    \"autoprefixer\": \"^10.4.21\",\n+    \"eslint\": \"^9.30.1\",\n+    \"eslint-plugin-react-hooks\": \"^5.2.0\",\n+    \"eslint-plugin-react-refresh\": \"^0.4.20\",\n+    \"globals\": \"^16.3.0\",\n+    \"postcss\": \"^8.5.6\",\n+    \"prettier\": \"^3.6.2\",\n+    \"prettier-plugin-tailwindcss\": \"^0.7.1\",\n+    \"tailwindcss\": \"^4.1.11\",\n+    \"tw-animate-css\": \"^1.3.5\",\n+    \"typescript\": \"~5.8.3\",\n+    \"typescript-eslint\": \"^8.35.1\",\n+    \"vite\": \"^7.0.4\",\n+    \"vite-plugin-pwa\": \"^1.0.1\",\n+    \"workbox-window\": \"^7.3.0\"\n+  }\n+}"
+        },
+        {
+          "path": "public/fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf b/public/fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf\nnew file mode 100644\nindex 0000000..cdd8476\nBinary files /dev/null and b/public/fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf differ"
+        },
+        {
+          "path": "public/fonts/OFL.txt",
+          "status": "added",
+          "additions": 93,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/OFL.txt b/public/fonts/OFL.txt\nnew file mode 100644\nindex 0000000..fc2b216\n--- /dev/null\n+++ b/public/fonts/OFL.txt\n@@ -0,0 +1,93 @@\n+Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)\n+\n+This Font Software is licensed under the SIL Open Font License, Version 1.1.\n+This license is copied below, and is also available with a FAQ at:\n+https://openfontlicense.org\n+\n+\n+-----------------------------------------------------------\n+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n+-----------------------------------------------------------\n+\n+PREAMBLE\n+The goals of the Open Font License (OFL) are to stimulate worldwide\n+development of collaborative font projects, to support the font creation\n+efforts of academic and linguistic communities, and to provide a free and\n+open framework in which fonts may be shared and improved in partnership\n+with others.\n+\n+The OFL allows the licensed fonts to be used, studied, modified and\n+redistributed freely as long as they are not sold by themselves. The\n+fonts, including any derivative works, can be bundled, embedded, \n+redistributed and/or sold with any software provided that any reserved\n+names are not used by derivative works. The fonts and derivatives,\n+however, cannot be released under any other type of license. The\n+requirement for fonts to remain under this license does not apply\n+to any document created using the fonts or their derivatives.\n+\n+DEFINITIONS\n+\"Font Software\" refers to the set of files released by the Copyright\n+Holder(s) under this license and clearly marked as such. This may\n+include source files, build scripts and documentation.\n+\n+\"Reserved Font Name\" refers to any names specified as such after the\n+copyright statement(s).\n+\n+\"Original Version\" refers to the collection of Font Software components as\n+distributed by the Copyright Holder(s).\n+\n+\"Modified Version\" refers to any derivative made by adding to, deleting,\n+or substituting -- in part or in whole -- any of the components of the\n+Original Version, by changing formats or by porting the Font Software to a\n+new environment.\n+\n+\"Author\" refers to any designer, engineer, programmer, technical\n+writer or other person who contributed to the Font Software.\n+\n+PERMISSION \u0026 CONDITIONS\n+Permission is hereby granted, free of charge, to any person obtaining\n+a copy of the Font Software, to use, study, copy, merge, embed, modify,\n+redistribute, and sell modified and unmodified copies of the Font\n+Software, subject to the following conditions:\n+\n+1) Neither the Font Software nor any of its individual components,\n+in Original or Modified Versions, may be sold by itself.\n+\n+2) Original or Modified Versions of the Font Software may be bundled,\n+redistributed and/or sold with any software, provided that each copy\n+contains the above copyright notice and this license. These can be\n+included either as stand-alone text files, human-readable headers or\n+in the appropriate machine-readable metadata fields within text or\n+binary files as long as those fields can be easily viewed by the user.\n+\n+3) No Modified Version of the Font Software may use the Reserved Font\n+Name(s) unless explicit written permission is granted by the corresponding\n+Copyright Holder. This restriction only applies to the primary font name as\n+presented to the users.\n+\n+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\n+Software shall not be used to promote, endorse or advertise any\n+Modified Version, except to acknowledge the contribution(s) of the\n+Copyright Holder(s) and the Author(s) or with their explicit written\n+permission.\n+\n+5) The Font Software, modified or unmodified, in part or in whole,\n+must be distributed entirely under this license, and must not be\n+distributed under any other license. The requirement for fonts to\n+remain under this license does not apply to any document created\n+using the Font Software.\n+\n+TERMINATION\n+This license becomes null and void if any of the above conditions are\n+not met.\n+\n+DISCLAIMER\n+THE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\n+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\n+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\n+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\n+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\n+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\n+OTHER DEALINGS IN THE FONT SOFTWARE."
+        },
+        {
+          "path": "public/fonts/README.txt",
+          "status": "added",
+          "additions": 169,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/README.txt b/public/fonts/README.txt\nnew file mode 100644\nindex 0000000..ceeb395\n--- /dev/null\n+++ b/public/fonts/README.txt\n@@ -0,0 +1,169 @@\n+Bricolage Grotesque Variable Font\n+=================================\n+\n+This download contains Bricolage Grotesque as both a variable font and static fonts.\n+\n+Bricolage Grotesque is a variable font with these axes:\n+  opsz\n+  wdth\n+  wght\n+\n+This means all the styles are contained in a single file:\n+  BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf\n+\n+If your app fully supports variable fonts, you can now pick intermediate styles\n+that aren’t available as static fonts. Not all apps support variable fonts, and\n+in those cases you can use the static font files for Bricolage Grotesque:\n+  static/BricolageGrotesque_Condensed-ExtraLight.ttf\n+  static/BricolageGrotesque_Condensed-Light.ttf\n+  static/BricolageGrotesque_Condensed-Regular.ttf\n+  static/BricolageGrotesque_Condensed-Medium.ttf\n+  static/BricolageGrotesque_Condensed-SemiBold.ttf\n+  static/BricolageGrotesque_Condensed-Bold.ttf\n+  static/BricolageGrotesque_Condensed-ExtraBold.ttf\n+  static/BricolageGrotesque_SemiCondensed-ExtraLight.ttf\n+  static/BricolageGrotesque_SemiCondensed-Light.ttf\n+  static/BricolageGrotesque_SemiCondensed-Regular.ttf\n+  static/BricolageGrotesque_SemiCondensed-Medium.ttf\n+  static/BricolageGrotesque_SemiCondensed-SemiBold.ttf\n+  static/BricolageGrotesque_SemiCondensed-Bold.ttf\n+  static/BricolageGrotesque_SemiCondensed-ExtraBold.ttf\n+  static/BricolageGrotesque-ExtraLight.ttf\n+  static/BricolageGrotesque-Light.ttf\n+  static/BricolageGrotesque-Regular.ttf\n+  static/BricolageGrotesque-Medium.ttf\n+  static/BricolageGrotesque-SemiBold.ttf\n+  static/BricolageGrotesque-Bold.ttf\n+  static/BricolageGrotesque-ExtraBold.ttf\n+  static/BricolageGrotesque_24pt_Condensed-ExtraLight.ttf\n+  static/BricolageGrotesque_24pt_Condensed-Light.ttf\n+  static/BricolageGrotesque_24pt_Condensed-Regular.ttf\n+  static/BricolageGrotesque_24pt_Condensed-Medium.ttf\n+  static/BricolageGrotesque_24pt_Condensed-SemiBold.ttf\n+  static/BricolageGrotesque_24pt_Condensed-Bold.ttf\n+  static/BricolageGrotesque_24pt_Condensed-ExtraBold.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-ExtraLight.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-Light.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-Regular.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-Medium.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-SemiBold.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-Bold.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-ExtraBold.ttf\n+  static/BricolageGrotesque_24pt-ExtraLight.ttf\n+  static/BricolageGrotesque_24pt-Light.ttf\n+  static/BricolageGrotesque_24pt-Regular.ttf\n+  static/BricolageGrotesque_24pt-Medium.ttf\n+  static/BricolageGrotesque_24pt-SemiBold.ttf\n+  static/BricolageGrotesque_24pt-Bold.ttf\n+  static/BricolageGrotesque_24pt-ExtraBold.ttf\n+  static/BricolageGrotesque_36pt_Condensed-ExtraLight.ttf\n+  static/BricolageGrotesque_36pt_Condensed-Light.ttf\n+  static/BricolageGrotesque_36pt_Condensed-Regular.ttf\n+  static/BricolageGrotesque_36pt_Condensed-Medium.ttf\n+  static/BricolageGrotesque_36pt_Condensed-SemiBold.ttf\n+  static/BricolageGrotesque_36pt_Condensed-Bold.ttf\n+  static/BricolageGrotesque_36pt_Condensed-ExtraBold.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-ExtraLight.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-Light.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-Regular.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-Medium.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-SemiBold.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-Bold.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-ExtraBold.ttf\n+  static/BricolageGrotesque_36pt-ExtraLight.ttf\n+  static/BricolageGrotesque_36pt-Light.ttf\n+  static/BricolageGrotesque_36pt-Regular.ttf\n+  static/BricolageGrotesque_36pt-Medium.ttf\n+  static/BricolageGrotesque_36pt-SemiBold.ttf\n+  static/BricolageGrotesque_36pt-Bold.ttf\n+  static/BricolageGrotesque_36pt-ExtraBold.ttf\n+  static/BricolageGrotesque_48pt_Condensed-ExtraLight.ttf\n+  static/BricolageGrotesque_48pt_Condensed-Light.ttf\n+  static/BricolageGrotesque_48pt_Condensed-Regular.ttf\n+  static/BricolageGrotesque_48pt_Condensed-Medium.ttf\n+  static/BricolageGrotesque_48pt_Condensed-SemiBold.ttf\n+  static/BricolageGrotesque_48pt_Condensed-Bold.ttf\n+  static/BricolageGrotesque_48pt_Condensed-ExtraBold.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-ExtraLight.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-Light.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-Regular.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-Medium.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-SemiBold.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-Bold.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-ExtraBold.ttf\n+  static/BricolageGrotesque_48pt-ExtraLight.ttf\n+  static/BricolageGrotesque_48pt-Light.ttf\n+  static/BricolageGrotesque_48pt-Regular.ttf\n+  static/BricolageGrotesque_48pt-Medium.ttf\n+  static/BricolageGrotesque_48pt-SemiBold.ttf\n+  static/BricolageGrotesque_48pt-Bold.ttf\n+  static/BricolageGrotesque_48pt-ExtraBold.ttf\n+  static/BricolageGrotesque_72pt_Condensed-ExtraLight.ttf\n+  static/BricolageGrotesque_72pt_Condensed-Light.ttf\n+  static/BricolageGrotesque_72pt_Condensed-Regular.ttf\n+  static/BricolageGrotesque_72pt_Condensed-Medium.ttf\n+  static/BricolageGrotesque_72pt_Condensed-SemiBold.ttf\n+  static/BricolageGrotesque_72pt_Condensed-Bold.ttf\n+  static/BricolageGrotesque_72pt_Condensed-ExtraBold.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-ExtraLight.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-Light.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-Regular.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-Medium.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-SemiBold.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-Bold.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-ExtraBold.ttf\n+  static/BricolageGrotesque_72pt-ExtraLight.ttf\n+  static/BricolageGrotesque_72pt-Light.ttf\n+  static/BricolageGrotesque_72pt-Regular.ttf\n+  static/BricolageGrotesque_72pt-Medium.ttf\n+  static/BricolageGrotesque_72pt-SemiBold.ttf\n+  static/BricolageGrotesque_72pt-Bold.ttf\n+  static/BricolageGrotesque_72pt-ExtraBold.ttf\n+\n+Get started\n+-----------\n+\n+1. Install the font files you want to use\n+\n+2. Use your app's font picker to view the font family and all the\n+available styles\n+\n+Learn more about variable fonts\n+-------------------------------\n+\n+  https://developers.google.com/web/fundamentals/design-and-ux/typography/variable-fonts\n+  https://variablefonts.typenetwork.com\n+  https://medium.com/variable-fonts\n+\n+In desktop apps\n+\n+  https://theblog.adobe.com/can-variable-fonts-illustrator-cc\n+  https://helpx.adobe.com/nz/photoshop/using/fonts.html#variable_fonts\n+\n+Online\n+\n+  https://developers.google.com/fonts/docs/getting_started\n+  https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Fonts/Variable_Fonts_Guide\n+  https://developer.microsoft.com/en-us/microsoft-edge/testdrive/demos/variable-fonts\n+\n+Installing fonts\n+\n+  MacOS: https://support.apple.com/en-us/HT201749\n+  Linux: https://www.google.com/search?q=how+to+install+a+font+on+gnu%2Blinux\n+  Windows: https://support.microsoft.com/en-us/help/314960/how-to-install-or-remove-a-font-in-windows\n+\n+Android Apps\n+\n+  https://developers.google.com/fonts/docs/android\n+  https://developer.android.com/guide/topics/ui/look-and-feel/downloadable-fonts\n+\n+License\n+-------\n+Please read the full license text (OFL.txt) to understand the permissions,\n+restrictions and requirements for usage, redistribution, and modification.\n+\n+You can use them in your products \u0026 projects – print or digital,\n+commercial or otherwise.\n+\n+This isn't legal advice, please consider consulting a lawyer and see the full\n+license for all details."
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque-Bold.ttf b/public/fonts/static/BricolageGrotesque-Bold.ttf\nnew file mode 100644\nindex 0000000..f3b1ded\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..edbecdf\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..2bc4738\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque-Light.ttf b/public/fonts/static/BricolageGrotesque-Light.ttf\nnew file mode 100644\nindex 0000000..5e8a82e\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque-Medium.ttf b/public/fonts/static/BricolageGrotesque-Medium.ttf\nnew file mode 100644\nindex 0000000..eef45b0\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque-Regular.ttf b/public/fonts/static/BricolageGrotesque-Regular.ttf\nnew file mode 100644\nindex 0000000..0674ae3\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque-SemiBold.ttf b/public/fonts/static/BricolageGrotesque-SemiBold.ttf\nnew file mode 100644\nindex 0000000..a2a3050\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt-Bold.ttf b/public/fonts/static/BricolageGrotesque_24pt-Bold.ttf\nnew file mode 100644\nindex 0000000..2374889\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_24pt-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..a692a04\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_24pt-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..0b14a90\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt-Light.ttf b/public/fonts/static/BricolageGrotesque_24pt-Light.ttf\nnew file mode 100644\nindex 0000000..d96c2a9\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt-Medium.ttf b/public/fonts/static/BricolageGrotesque_24pt-Medium.ttf\nnew file mode 100644\nindex 0000000..8ed5618\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt-Regular.ttf b/public/fonts/static/BricolageGrotesque_24pt-Regular.ttf\nnew file mode 100644\nindex 0000000..759897c\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_24pt-SemiBold.ttf\nnew file mode 100644\nindex 0000000..c255ac8\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_Condensed-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_Condensed-Bold.ttf b/public/fonts/static/BricolageGrotesque_24pt_Condensed-Bold.ttf\nnew file mode 100644\nindex 0000000..8587fc5\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_Condensed-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_Condensed-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_Condensed-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_24pt_Condensed-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..4be7983\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_Condensed-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_Condensed-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_Condensed-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_24pt_Condensed-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..f6f7d33\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_Condensed-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_Condensed-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_Condensed-Light.ttf b/public/fonts/static/BricolageGrotesque_24pt_Condensed-Light.ttf\nnew file mode 100644\nindex 0000000..af16c26\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_Condensed-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_Condensed-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_Condensed-Medium.ttf b/public/fonts/static/BricolageGrotesque_24pt_Condensed-Medium.ttf\nnew file mode 100644\nindex 0000000..8bd7271\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_Condensed-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_Condensed-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_Condensed-Regular.ttf b/public/fonts/static/BricolageGrotesque_24pt_Condensed-Regular.ttf\nnew file mode 100644\nindex 0000000..d770bbf\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_Condensed-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_Condensed-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_Condensed-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_24pt_Condensed-SemiBold.ttf\nnew file mode 100644\nindex 0000000..9735016\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_Condensed-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Bold.ttf b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Bold.ttf\nnew file mode 100644\nindex 0000000..e0d96a2\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..6657f1c\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..b3c3e57\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Light.ttf b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Light.ttf\nnew file mode 100644\nindex 0000000..2d86644\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Medium.ttf b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Medium.ttf\nnew file mode 100644\nindex 0000000..728e25a\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Regular.ttf b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Regular.ttf\nnew file mode 100644\nindex 0000000..291b614\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-SemiBold.ttf\nnew file mode 100644\nindex 0000000..114a38b\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_24pt_SemiCondensed-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt-Bold.ttf b/public/fonts/static/BricolageGrotesque_36pt-Bold.ttf\nnew file mode 100644\nindex 0000000..22e0295\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_36pt-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..c6a5707\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_36pt-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..4d8315e\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt-Light.ttf b/public/fonts/static/BricolageGrotesque_36pt-Light.ttf\nnew file mode 100644\nindex 0000000..e9822d7\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt-Medium.ttf b/public/fonts/static/BricolageGrotesque_36pt-Medium.ttf\nnew file mode 100644\nindex 0000000..ede3bd3\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt-Regular.ttf b/public/fonts/static/BricolageGrotesque_36pt-Regular.ttf\nnew file mode 100644\nindex 0000000..eef3951\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_36pt-SemiBold.ttf\nnew file mode 100644\nindex 0000000..ab0818c\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_Condensed-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_Condensed-Bold.ttf b/public/fonts/static/BricolageGrotesque_36pt_Condensed-Bold.ttf\nnew file mode 100644\nindex 0000000..3de7bb7\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_Condensed-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_Condensed-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_Condensed-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_36pt_Condensed-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..f088541\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_Condensed-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_Condensed-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_Condensed-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_36pt_Condensed-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..a21c2b9\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_Condensed-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_Condensed-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_Condensed-Light.ttf b/public/fonts/static/BricolageGrotesque_36pt_Condensed-Light.ttf\nnew file mode 100644\nindex 0000000..03616e1\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_Condensed-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_Condensed-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_Condensed-Medium.ttf b/public/fonts/static/BricolageGrotesque_36pt_Condensed-Medium.ttf\nnew file mode 100644\nindex 0000000..685595e\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_Condensed-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_Condensed-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_Condensed-Regular.ttf b/public/fonts/static/BricolageGrotesque_36pt_Condensed-Regular.ttf\nnew file mode 100644\nindex 0000000..edc46d2\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_Condensed-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_Condensed-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_Condensed-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_36pt_Condensed-SemiBold.ttf\nnew file mode 100644\nindex 0000000..8f66195\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_Condensed-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Bold.ttf b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Bold.ttf\nnew file mode 100644\nindex 0000000..de551c1\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..23b5006\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..622c4b6\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Light.ttf b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Light.ttf\nnew file mode 100644\nindex 0000000..3095a86\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Medium.ttf b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Medium.ttf\nnew file mode 100644\nindex 0000000..3f7c92c\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Regular.ttf b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Regular.ttf\nnew file mode 100644\nindex 0000000..9c19081\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-SemiBold.ttf\nnew file mode 100644\nindex 0000000..34f662a\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_36pt_SemiCondensed-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt-Bold.ttf b/public/fonts/static/BricolageGrotesque_48pt-Bold.ttf\nnew file mode 100644\nindex 0000000..2791b45\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_48pt-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..714e78a\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_48pt-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..6c58bfc\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt-Light.ttf b/public/fonts/static/BricolageGrotesque_48pt-Light.ttf\nnew file mode 100644\nindex 0000000..245e51f\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt-Medium.ttf b/public/fonts/static/BricolageGrotesque_48pt-Medium.ttf\nnew file mode 100644\nindex 0000000..d3c1e2c\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt-Regular.ttf b/public/fonts/static/BricolageGrotesque_48pt-Regular.ttf\nnew file mode 100644\nindex 0000000..fedcb04\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_48pt-SemiBold.ttf\nnew file mode 100644\nindex 0000000..cebedc2\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_Condensed-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_Condensed-Bold.ttf b/public/fonts/static/BricolageGrotesque_48pt_Condensed-Bold.ttf\nnew file mode 100644\nindex 0000000..9d833dc\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_Condensed-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_Condensed-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_Condensed-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_48pt_Condensed-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..4f9d4ae\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_Condensed-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_Condensed-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_Condensed-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_48pt_Condensed-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..54f3053\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_Condensed-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_Condensed-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_Condensed-Light.ttf b/public/fonts/static/BricolageGrotesque_48pt_Condensed-Light.ttf\nnew file mode 100644\nindex 0000000..18e5912\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_Condensed-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_Condensed-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_Condensed-Medium.ttf b/public/fonts/static/BricolageGrotesque_48pt_Condensed-Medium.ttf\nnew file mode 100644\nindex 0000000..e8970ac\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_Condensed-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_Condensed-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_Condensed-Regular.ttf b/public/fonts/static/BricolageGrotesque_48pt_Condensed-Regular.ttf\nnew file mode 100644\nindex 0000000..4c118bb\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_Condensed-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_Condensed-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_Condensed-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_48pt_Condensed-SemiBold.ttf\nnew file mode 100644\nindex 0000000..37cb500\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_Condensed-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Bold.ttf b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Bold.ttf\nnew file mode 100644\nindex 0000000..3e37ce3\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..ecb45be\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..b631343\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Light.ttf b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Light.ttf\nnew file mode 100644\nindex 0000000..03a7926\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Medium.ttf b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Medium.ttf\nnew file mode 100644\nindex 0000000..d0c68ec\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Regular.ttf b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Regular.ttf\nnew file mode 100644\nindex 0000000..1d22810\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-SemiBold.ttf\nnew file mode 100644\nindex 0000000..20ccbeb\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_48pt_SemiCondensed-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt-Bold.ttf b/public/fonts/static/BricolageGrotesque_72pt-Bold.ttf\nnew file mode 100644\nindex 0000000..891b9ed\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_72pt-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..73585e9\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_72pt-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..6b90a1f\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt-Light.ttf b/public/fonts/static/BricolageGrotesque_72pt-Light.ttf\nnew file mode 100644\nindex 0000000..c11933f\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt-Medium.ttf b/public/fonts/static/BricolageGrotesque_72pt-Medium.ttf\nnew file mode 100644\nindex 0000000..41f6a83\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt-Regular.ttf b/public/fonts/static/BricolageGrotesque_72pt-Regular.ttf\nnew file mode 100644\nindex 0000000..147df99\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_72pt-SemiBold.ttf\nnew file mode 100644\nindex 0000000..9cc4fb4\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_Condensed-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_Condensed-Bold.ttf b/public/fonts/static/BricolageGrotesque_72pt_Condensed-Bold.ttf\nnew file mode 100644\nindex 0000000..473c3f5\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_Condensed-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_Condensed-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_Condensed-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_72pt_Condensed-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..7ce878a\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_Condensed-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_Condensed-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_Condensed-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_72pt_Condensed-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..c9d8af1\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_Condensed-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_Condensed-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_Condensed-Light.ttf b/public/fonts/static/BricolageGrotesque_72pt_Condensed-Light.ttf\nnew file mode 100644\nindex 0000000..293e5be\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_Condensed-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_Condensed-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_Condensed-Medium.ttf b/public/fonts/static/BricolageGrotesque_72pt_Condensed-Medium.ttf\nnew file mode 100644\nindex 0000000..f8c87ac\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_Condensed-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_Condensed-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_Condensed-Regular.ttf b/public/fonts/static/BricolageGrotesque_72pt_Condensed-Regular.ttf\nnew file mode 100644\nindex 0000000..dbb6ea0\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_Condensed-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_Condensed-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_Condensed-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_72pt_Condensed-SemiBold.ttf\nnew file mode 100644\nindex 0000000..194fce1\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_Condensed-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Bold.ttf b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Bold.ttf\nnew file mode 100644\nindex 0000000..6cf60aa\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..3bb27f2\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..ded39a0\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Light.ttf b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Light.ttf\nnew file mode 100644\nindex 0000000..72e82a3\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Medium.ttf b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Medium.ttf\nnew file mode 100644\nindex 0000000..ca1ecf3\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Regular.ttf b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Regular.ttf\nnew file mode 100644\nindex 0000000..c04388f\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-SemiBold.ttf\nnew file mode 100644\nindex 0000000..dff4ef5\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_72pt_SemiCondensed-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_Condensed-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_Condensed-Bold.ttf b/public/fonts/static/BricolageGrotesque_Condensed-Bold.ttf\nnew file mode 100644\nindex 0000000..37508bb\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_Condensed-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_Condensed-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_Condensed-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_Condensed-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..1503303\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_Condensed-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_Condensed-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_Condensed-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_Condensed-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..9fd8a0a\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_Condensed-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_Condensed-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_Condensed-Light.ttf b/public/fonts/static/BricolageGrotesque_Condensed-Light.ttf\nnew file mode 100644\nindex 0000000..5355423\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_Condensed-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_Condensed-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_Condensed-Medium.ttf b/public/fonts/static/BricolageGrotesque_Condensed-Medium.ttf\nnew file mode 100644\nindex 0000000..dace253\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_Condensed-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_Condensed-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_Condensed-Regular.ttf b/public/fonts/static/BricolageGrotesque_Condensed-Regular.ttf\nnew file mode 100644\nindex 0000000..d09701a\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_Condensed-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_Condensed-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_Condensed-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_Condensed-SemiBold.ttf\nnew file mode 100644\nindex 0000000..939255e\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_Condensed-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_SemiCondensed-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_SemiCondensed-Bold.ttf b/public/fonts/static/BricolageGrotesque_SemiCondensed-Bold.ttf\nnew file mode 100644\nindex 0000000..9d5d334\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_SemiCondensed-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_SemiCondensed-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_SemiCondensed-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque_SemiCondensed-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..d964b0e\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_SemiCondensed-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_SemiCondensed-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_SemiCondensed-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque_SemiCondensed-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..27e9e7e\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_SemiCondensed-ExtraLight.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_SemiCondensed-Light.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_SemiCondensed-Light.ttf b/public/fonts/static/BricolageGrotesque_SemiCondensed-Light.ttf\nnew file mode 100644\nindex 0000000..2bab51a\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_SemiCondensed-Light.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_SemiCondensed-Medium.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_SemiCondensed-Medium.ttf b/public/fonts/static/BricolageGrotesque_SemiCondensed-Medium.ttf\nnew file mode 100644\nindex 0000000..194fa4d\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_SemiCondensed-Medium.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_SemiCondensed-Regular.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_SemiCondensed-Regular.ttf b/public/fonts/static/BricolageGrotesque_SemiCondensed-Regular.ttf\nnew file mode 100644\nindex 0000000..e31a510\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_SemiCondensed-Regular.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque_SemiCondensed-SemiBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque_SemiCondensed-SemiBold.ttf b/public/fonts/static/BricolageGrotesque_SemiCondensed-SemiBold.ttf\nnew file mode 100644\nindex 0000000..e2b784d\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque_SemiCondensed-SemiBold.ttf differ"
+        },
+        {
+          "path": "public/images/onboarding-illustration.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/images/onboarding-illustration.jpg b/public/images/onboarding-illustration.jpg\nnew file mode 100644\nindex 0000000..cbc2007\nBinary files /dev/null and b/public/images/onboarding-illustration.jpg differ"
+        },
+        {
+          "path": "public/img/ai-analysis.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/ai-analysis.jpg b/public/img/ai-analysis.jpg\nnew file mode 100644\nindex 0000000..cd22878\nBinary files /dev/null and b/public/img/ai-analysis.jpg differ"
+        },
+        {
+          "path": "public/img/decorations/home-hero-line-w-1.svg",
+          "status": "added",
+          "additions": 3,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/decorations/home-hero-line-w-1.svg b/public/img/decorations/home-hero-line-w-1.svg\nnew file mode 100644\nindex 0000000..a7e0f2c\n--- /dev/null\n+++ b/public/img/decorations/home-hero-line-w-1.svg\n@@ -0,0 +1,3 @@\n+\u003csvg width=\"563\" height=\"382\" viewBox=\"0 0 563 382\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M476.772 -842C535.529 -514.844 595.382 142.507 364.741 154.664C134.1 166.821 17.4614 -381.931 -12.0275 -657.827C83.2191 -368.9 218.671 235.015 -1.49362 339.265C-221.658 443.514 -411.394 -272.29 -478.741 -643.224\" stroke=\"#35200C\" stroke-opacity=\"0.1\" stroke-width=\"64\"/\u003e\n+\u003c/svg\u003e"
+        },
+        {
+          "path": "public/img/decorations/home-hero-line-w-2.svg",
+          "status": "added",
+          "additions": 3,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/decorations/home-hero-line-w-2.svg b/public/img/decorations/home-hero-line-w-2.svg\nnew file mode 100644\nindex 0000000..7b712c5\n--- /dev/null\n+++ b/public/img/decorations/home-hero-line-w-2.svg\n@@ -0,0 +1,3 @@\n+\u003csvg width=\"1034\" height=\"564\" viewBox=\"0 0 1034 564\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M46.3462 1223.53C-12.4104 896.37 -72.2634 239.019 158.378 226.862C389.019 214.704 505.657 763.456 535.146 1039.35C439.899 750.426 304.447 146.51 524.612 42.2607C744.777 -61.9891 934.512 653.815 1001.86 1024.75\" stroke=\"#35200C\" stroke-opacity=\"0.1\" stroke-width=\"64\"/\u003e\n+\u003c/svg\u003e"
+        },
+        {
+          "path": "public/img/decorations/home-hero-line-w-small.svg",
+          "status": "added",
+          "additions": 3,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/decorations/home-hero-line-w-small.svg b/public/img/decorations/home-hero-line-w-small.svg\nnew file mode 100644\nindex 0000000..7b69abe\n--- /dev/null\n+++ b/public/img/decorations/home-hero-line-w-small.svg\n@@ -0,0 +1,3 @@\n+\u003csvg width=\"374\" height=\"336\" viewBox=\"0 0 374 336\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M38.1012 413.1C18.7412 305.305 -0.979976 88.7113 75.0149 84.7056C151.01 80.6999 189.441 261.51 199.158 352.416C167.775 257.217 123.144 58.2304 195.687 23.8807C268.23 -10.469 330.747 225.384 352.937 347.605\" stroke=\"#E4B68A\" stroke-opacity=\"0.28\" stroke-width=\"41\"/\u003e\n+\u003c/svg\u003e"
+        },
+        {
+          "path": "public/img/derm-review.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/derm-review.jpg b/public/img/derm-review.jpg\nnew file mode 100644\nindex 0000000..b47f345\nBinary files /dev/null and b/public/img/derm-review.jpg differ"
+        },
+        {
+          "path": "public/img/doc_1.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/doc_1.png b/public/img/doc_1.png\nnew file mode 100644\nindex 0000000..2eabadf\nBinary files /dev/null and b/public/img/doc_1.png differ"
+        },
+        {
+          "path": "public/img/doc_2.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/doc_2.png b/public/img/doc_2.png\nnew file mode 100644\nindex 0000000..2f68f62\nBinary files /dev/null and b/public/img/doc_2.png differ"
+        },
+        {
+          "path": "public/img/doc_3.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/doc_3.png b/public/img/doc_3.png\nnew file mode 100644\nindex 0000000..236bcbe\nBinary files /dev/null and b/public/img/doc_3.png differ"
+        },
+        {
+          "path": "public/img/doc_4.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/doc_4.png b/public/img/doc_4.png\nnew file mode 100644\nindex 0000000..750fa39\nBinary files /dev/null and b/public/img/doc_4.png differ"
+        },
+        {
+          "path": "public/img/healing.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/healing.jpg b/public/img/healing.jpg\nnew file mode 100644\nindex 0000000..a7ba539\nBinary files /dev/null and b/public/img/healing.jpg differ"
+        },
+        {
+          "path": "public/img/hero-overlay.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/hero-overlay.png b/public/img/hero-overlay.png\nnew file mode 100644\nindex 0000000..2257225\nBinary files /dev/null and b/public/img/hero-overlay.png differ"
+        },
+        {
+          "path": "public/img/icons/elora-logo.svg",
+          "status": "added",
+          "additions": 3,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/icons/elora-logo.svg b/public/img/icons/elora-logo.svg\nnew file mode 100644\nindex 0000000..a1a17d2\n--- /dev/null\n+++ b/public/img/icons/elora-logo.svg\n@@ -0,0 +1,3 @@\n+\u003csvg width=\"69\" height=\"23\" viewBox=\"0 0 69 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M11.2499 1.26V3.51H2.72994V10.5H10.3499V12.75H2.72994V19.95H11.2499V22.2H-5.83827e-05V1.26H11.2499ZM15.3808 22.2V-3.33786e-06H18.1108V22.2H15.3808ZM38.3636 13.95C38.3636 19.17 34.6136 22.47 29.9336 22.47C25.2836 22.47 21.7436 19.17 21.7436 13.95C21.7436 8.76 25.4036 5.49 30.0536 5.49C34.7336 5.49 38.3636 8.76 38.3636 13.95ZM24.5336 13.95C24.5336 18.12 27.0836 20.07 29.9336 20.07C32.7836 20.07 35.5736 18.12 35.5736 13.95C35.5736 9.81 32.8436 7.86 30.0236 7.86C27.1436 7.86 24.5336 9.81 24.5336 13.95ZM44.6831 13.26V22.2H41.9531V5.76H44.6831V8.43C45.6131 6.6 47.3831 5.46 49.9931 5.46V8.28H49.2731C46.6631 8.28 44.6831 9.45 44.6831 13.26ZM52.1245 13.92C52.1245 8.79 55.5145 5.49 59.9245 5.49C62.9845 5.49 65.0845 7.05 66.0445 8.76V5.76H68.8045V22.2H66.0445V19.14C65.0545 20.91 62.9245 22.47 59.8945 22.47C55.5145 22.47 52.1245 19.02 52.1245 13.92ZM66.0445 13.95C66.0445 10.14 63.4645 7.86 60.4645 7.86C57.4645 7.86 54.9145 10.05 54.9145 13.92C54.9145 17.79 57.4645 20.07 60.4645 20.07C63.4645 20.07 66.0445 17.82 66.0445 13.95Z\" fill=\"black\"/\u003e\n+\u003c/svg\u003e"
+        },
+        {
+          "path": "public/img/person-five.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/person-five.jpg b/public/img/person-five.jpg\nnew file mode 100644\nindex 0000000..2e24caa\nBinary files /dev/null and b/public/img/person-five.jpg differ"
+        },
+        {
+          "path": "public/img/person-four.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/person-four.jpg b/public/img/person-four.jpg\nnew file mode 100644\nindex 0000000..6bfb555\nBinary files /dev/null and b/public/img/person-four.jpg differ"
+        },
+        {
+          "path": "public/img/person-one.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/person-one.jpg b/public/img/person-one.jpg\nnew file mode 100644\nindex 0000000..30fd43e\nBinary files /dev/null and b/public/img/person-one.jpg differ"
+        },
+        {
+          "path": "public/img/person-three.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/person-three.jpg b/public/img/person-three.jpg\nnew file mode 100644\nindex 0000000..f3120f3\nBinary files /dev/null and b/public/img/person-three.jpg differ"
+        },
+        {
+          "path": "public/img/person-two.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/person-two.jpg b/public/img/person-two.jpg\nnew file mode 100644\nindex 0000000..80b7b63\nBinary files /dev/null and b/public/img/person-two.jpg differ"
+        },
+        {
+          "path": "public/img/skin-bias-bg.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/skin-bias-bg.png b/public/img/skin-bias-bg.png\nnew file mode 100644\nindex 0000000..bee494c\nBinary files /dev/null and b/public/img/skin-bias-bg.png differ"
+        },
+        {
+          "path": "public/img/stay-connected-bg.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/stay-connected-bg.png b/public/img/stay-connected-bg.png\nnew file mode 100644\nindex 0000000..a25cc83\nBinary files /dev/null and b/public/img/stay-connected-bg.png differ"
+        },
+        {
+          "path": "public/img/svg/facebook.svg",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/svg/facebook.svg b/public/img/svg/facebook.svg\nnew file mode 100644\nindex 0000000..7cfa1bc\n--- /dev/null\n+++ b/public/img/svg/facebook.svg\n@@ -0,0 +1,4 @@\n+\u003csvg width=\"52\" height=\"52\" viewBox=\"0 0 52 52\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M0 26C0 40.3594 11.6406 52 26 52C40.3594 52 52 40.3594 52 26C52 11.6406 40.3594 0 26 0C11.6406 0 0 11.6406 0 26Z\" fill=\"#1877F2\"/\u003e\n+\u003cpath d=\"M39 26C39 18.85 33.15 13 26 13C18.85 13 13 18.85 13 26C13 32.5 17.7125 37.8625 23.8875 38.8375V29.7375H20.6375V26H23.8875V23.075C23.8875 19.825 25.8375 18.0375 28.7625 18.0375C30.225 18.0375 31.6875 18.3625 31.6875 18.3625V21.6125H30.0625C28.4375 21.6125 27.95 22.5875 27.95 23.5625V26H31.525L30.875 29.7375H27.7875V39C34.2875 38.025 39 32.5 39 26Z\" fill=\"white\"/\u003e\n+\u003c/svg\u003e"
+        },
+        {
+          "path": "public/img/svg/instagram.svg",
+          "status": "added",
+          "additions": 6,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/svg/instagram.svg b/public/img/svg/instagram.svg\nnew file mode 100644\nindex 0000000..9b10663\n--- /dev/null\n+++ b/public/img/svg/instagram.svg\n@@ -0,0 +1,6 @@\n+\u003csvg width=\"52\" height=\"52\" viewBox=\"0 0 52 52\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M0 26C0 40.3594 11.6406 52 26 52C40.3594 52 52 40.3594 52 26C52 11.6406 40.3594 0 26 0C11.6406 0 0 11.6406 0 26Z\" fill=\"#F00073\"/\u003e\n+\u003cpath d=\"M26.0002 14.9502C29.5752 14.9502 30.0627 14.9502 31.5252 14.9502C32.8252 14.9502 33.4752 15.2752 33.9627 15.4377C34.6127 15.7627 35.1002 15.9252 35.5877 16.4127C36.0752 16.9002 36.4002 17.3877 36.5627 18.0377C36.7252 18.5252 36.8877 19.1752 37.0502 20.4752C37.0502 21.9377 37.0502 22.2627 37.0502 26.0002C37.0502 29.7377 37.0502 30.0627 37.0502 31.5252C37.0502 32.8252 36.7252 33.4752 36.5627 33.9627C36.2377 34.6127 36.0752 35.1002 35.5877 35.5877C35.1002 36.0752 34.6127 36.4002 33.9627 36.5627C33.4752 36.7252 32.8252 36.8877 31.5252 37.0502C30.0627 37.0502 29.7377 37.0502 26.0002 37.0502C22.2627 37.0502 21.9377 37.0502 20.4752 37.0502C19.1752 37.0502 18.5252 36.7252 18.0377 36.5627C17.3877 36.2377 16.9002 36.0752 16.4127 35.5877C15.9252 35.1002 15.6002 34.6127 15.4377 33.9627C15.2752 33.4752 15.1127 32.8252 14.9502 31.5252C14.9502 30.0627 14.9502 29.7377 14.9502 26.0002C14.9502 22.2627 14.9502 21.9377 14.9502 20.4752C14.9502 19.1752 15.2752 18.5252 15.4377 18.0377C15.7627 17.3877 15.9252 16.9002 16.4127 16.4127C16.9002 15.9252 17.3877 15.6002 18.0377 15.4377C18.5252 15.2752 19.1752 15.1127 20.4752 14.9502C21.9377 14.9502 22.4252 14.9502 26.0002 14.9502ZM26.0002 12.5127C22.2627 12.5127 21.9377 12.5127 20.4752 12.5127C19.0127 12.5127 18.0377 12.8377 17.2252 13.1627C16.4127 13.4877 15.6002 13.9752 14.7877 14.7877C13.9752 15.6002 13.6502 16.2502 13.1627 17.2252C12.8377 18.0377 12.6752 19.0127 12.5127 20.4752C12.5127 21.9377 12.5127 22.4252 12.5127 26.0002C12.5127 29.7377 12.5127 30.0627 12.5127 31.5252C12.5127 32.9877 12.8377 33.9627 13.1627 34.7752C13.4877 35.5877 13.9752 36.4002 14.7877 37.2127C15.6002 38.0252 16.2502 38.3502 17.2252 38.8377C18.0377 39.1627 19.0127 39.3252 20.4752 39.4877C21.9377 39.4877 22.4252 39.4877 26.0002 39.4877C29.5752 39.4877 30.0627 39.4877 31.5252 39.4877C32.9877 39.4877 33.9627 39.1627 34.7752 38.8377C35.5877 38.5127 36.4002 38.0252 37.2127 37.2127C38.0252 36.4002 38.3502 35.7502 38.8377 34.7752C39.1627 33.9627 39.3252 32.9877 39.4877 31.5252C39.4877 30.0627 39.4877 29.5752 39.4877 26.0002C39.4877 22.4252 39.4877 21.9377 39.4877 20.4752C39.4877 19.0127 39.1627 18.0377 38.8377 17.2252C38.5127 16.4127 38.0252 15.6002 37.2127 14.7877C36.4002 13.9752 35.7502 13.6502 34.7752 13.1627C33.9627 12.8377 32.9877 12.6752 31.5252 12.5127C30.0627 12.5127 29.7377 12.5127 26.0002 12.5127Z\" fill=\"white\"/\u003e\n+\u003cpath d=\"M26.0002 19.0127C22.1002 19.0127 19.0127 22.1002 19.0127 26.0002C19.0127 29.9002 22.1002 32.9877 26.0002 32.9877C29.9002 32.9877 32.9877 29.9002 32.9877 26.0002C32.9877 22.1002 29.9002 19.0127 26.0002 19.0127ZM26.0002 30.5502C23.5627 30.5502 21.4502 28.6002 21.4502 26.0002C21.4502 23.5627 23.4002 21.4502 26.0002 21.4502C28.4377 21.4502 30.5502 23.4002 30.5502 26.0002C30.5502 28.4377 28.4377 30.5502 26.0002 30.5502Z\" fill=\"white\"/\u003e\n+\u003cpath d=\"M33.1502 20.4752C34.0477 20.4752 34.7752 19.7477 34.7752 18.8502C34.7752 17.9527 34.0477 17.2252 33.1502 17.2252C32.2527 17.2252 31.5252 17.9527 31.5252 18.8502C31.5252 19.7477 32.2527 20.4752 33.1502 20.4752Z\" fill=\"white\"/\u003e\n+\u003c/svg\u003e"
+        },
+        {
+          "path": "public/img/svg/linkedin.svg",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/svg/linkedin.svg b/public/img/svg/linkedin.svg\nnew file mode 100644\nindex 0000000..338121f\n--- /dev/null\n+++ b/public/img/svg/linkedin.svg\n@@ -0,0 +1,4 @@\n+\u003csvg width=\"52\" height=\"52\" viewBox=\"0 0 52 52\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M0 26C0 40.3594 11.6406 52 26 52C40.3594 52 52 40.3594 52 26C52 11.6406 40.3594 0 26 0C11.6406 0 0 11.6406 0 26Z\" fill=\"#2867B2\"/\u003e\n+\u003cpath d=\"M18.85 39H13.325V21.6125H18.85V39ZM16.0875 19.175C14.3 19.175 13 17.875 13 16.0875C13 14.3 14.4625 13 16.0875 13C17.875 13 19.175 14.3 19.175 16.0875C19.175 17.875 17.875 19.175 16.0875 19.175ZM39 39H33.475V29.575C33.475 26.8125 32.3375 26 30.7125 26C29.0875 26 27.4625 27.3 27.4625 29.7375V39H21.9375V21.6125H27.1375V24.05C27.625 22.9125 29.575 21.125 32.3375 21.125C35.425 21.125 38.675 22.9125 38.675 28.275V39H39Z\" fill=\"white\"/\u003e\n+\u003c/svg\u003e"
+        },
+        {
+          "path": "public/img/svg/medium.svg",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/svg/medium.svg b/public/img/svg/medium.svg\nnew file mode 100644\nindex 0000000..181201a\n--- /dev/null\n+++ b/public/img/svg/medium.svg\n@@ -0,0 +1,4 @@\n+\u003csvg width=\"52\" height=\"52\" viewBox=\"0 0 52 52\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M0 26C0 40.3594 11.6406 52 26 52C40.3594 52 52 40.3594 52 26C52 11.6406 40.3594 0 26 0C11.6406 0 0 11.6406 0 26Z\" fill=\"white\"/\u003e\n+\u003cpath d=\"M16.0875 19.8246C16.0875 19.4996 15.925 19.1746 15.7625 19.0121L13.325 16.0871V15.5996H20.8L26.65 28.4371L31.85 15.5996H39V16.0871L36.8875 18.0371C36.725 18.1996 36.5625 18.3621 36.725 18.6871V33.3121C36.725 33.4746 36.725 33.7996 36.8875 33.9621L38.8375 35.9121V36.3996H28.6V35.9121L30.7125 33.7996C30.875 33.6371 30.875 33.4746 30.875 33.1496V21.2871L25.025 36.0746H24.375L17.55 21.2871V31.1996C17.55 31.6871 17.7125 32.0121 17.875 32.3371L20.6375 35.5871V36.0746H13V35.5871L15.7625 32.3371C16.0875 32.0121 16.25 31.6871 16.0875 31.1996V19.8246Z\" fill=\"black\"/\u003e\n+\u003c/svg\u003e"
+        },
+        {
+          "path": "public/img/svg/swoosh.svg",
+          "status": "added",
+          "additions": 2,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/svg/swoosh.svg b/public/img/svg/swoosh.svg\nnew file mode 100644\nindex 0000000..813fa9c\n--- /dev/null\n+++ b/public/img/svg/swoosh.svg\n@@ -0,0 +1,3 @@\n+\u003csvg width=\"129\" height=\"20\" viewBox=\"0 0 129 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M47.2061 9.49482C48.2067 9.28929 49.157 9.16905 50.3568 9.01551C50.3574 9.01538 50.3581 9.01525 50.3587 9.01512C50.5297 8"
+        }
+      ],
+      "truncated": true
+    },
+    "elora-readme-introduction": {
+      "branch": "staging",
+      "to": "c8f62a91b669c86d2a4651423041b63462f06f02",
+      "generatedAt": "2026-12-26T13:20:18Z",
+      "subjects": [
+        "feat(staging): add pre-signup onboarding, Gate G3 AI consent, Feed, Clinician Review, and B2B Connect",
+        "Add dashboard component pattern",
+        "test intersync",
+        "fixed build errors",
+        "added new screens",
+        "updated waitlist",
+        "fixed absolute position",
+        "reduced by 3vh",
+        "increased by 5vh",
+        "updated screen size",
+        "fixed wailist page",
+        "feat: add responsive design to landing page components",
+        "remove src from config",
+        "updated config files",
+        "fixed build error",
+        "added wrangler",
+        "finished waitlist page",
+        "feat: add get started section and footer component",
+        "feat: add How It Works, Booking, and AI Capabilities sections",
+        "feat: add AI showcase section with analysis card component",
+        "feat: implement new landing page design",
+        "feat: add prettier and tailwindcss plugin, update styles across components",
+        "feat: add landing page",
+        "added new pages",
+        "added readme",
+        "first commit"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "status": "added",
+          "additions": 68,
+          "deletions": 0,
+          "patch": "diff --git a/README.md b/README.md\nnew file mode 100644\nindex 0000000..12abe96\n--- /dev/null\n+++ b/README.md\n@@ -0,0 +1,68 @@\n+# Elora PWA\n+\n+Elora is a Progressive Web App (PWA) for AI-powered skin analysis and diagnosis. Users can upload or capture a photo of their skin, describe their symptoms, and receive an instant AI-driven analysis. Elora is designed for accessibility, privacy, and ease of use, and works seamlessly on both desktop and mobile devices.\n+\n+## Features\n+\n+- **AI Skin Analysis:** Upload or take a photo and describe symptoms to get an instant AI-powered diagnosis.\n+- **Symptom Input:** Add symptoms manually or with quick-add buttons.\n+- **Step-by-Step Feedback:** See real-time progress as your data is analyzed.\n+- **Modern UI:** Clean, responsive design with accessibility in mind.\n+- **Medical Disclaimer:** Results are informational and not a substitute for professional medical advice.\n+\n+## Getting Started\n+\n+### 1. Clone the Repository\n+\n+```sh\n+git clone \u003crepo-url\u003e\n+cd elora-pwa\n+```\n+\n+### 2. Install Dependencies\n+\n+```sh\n+pnpm install\n+```\n+\n+### 3. Start the Development Server\n+\n+```sh\n+pnpm dev\n+```\n+\n+The app will be available at [http://localhost:5173](http://localhost:5173) (or the port shown in your terminal).\n+\n+### 4. Build for Production\n+\n+```sh\n+pnpm build\n+```\n+\n+The production-ready files will be in the `dist/` directory.\n+\n+### 5. Preview the Production Build\n+\n+```sh\n+pnpm preview\n+```\n+\n+## Project Structure\n+\n+- `src/components/` — UI components, including the scan screen and result display\n+- `src/features/diagnosis/` — Diagnosis logic, API calls, and types\n+- `src/stores/` — State management (e.g., for diagnosis results)\n+- `src/lib/` — API client and configuration\n+\n+## Configuration\n+\n+- API endpoint and other settings are managed in `src/lib/config.ts`.\n+- Authentication tokens are stored in local storage under the key defined in `src/constants.ts`.\n+\n+## Disclaimer\n+\n+**Elora is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider with any questions you may have regarding a medical condition.**\n+\n+---\n+\n+For questions or contributions, please open an issue or pull request on the repository."
+        }
+      ],
+      "truncated": true
+    },
+    "font-assets-addition": {
+      "branch": "staging",
+      "to": "c8f62a91b669c86d2a4651423041b63462f06f02",
+      "generatedAt": "2026-12-26T13:20:18Z",
+      "subjects": [
+        "feat(staging): add pre-signup onboarding, Gate G3 AI consent, Feed, Clinician Review, and B2B Connect",
+        "Add dashboard component pattern",
+        "test intersync",
+        "fixed build errors",
+        "added new screens",
+        "updated waitlist",
+        "fixed absolute position",
+        "reduced by 3vh",
+        "increased by 5vh",
+        "updated screen size",
+        "fixed wailist page",
+        "feat: add responsive design to landing page components",
+        "remove src from config",
+        "updated config files",
+        "fixed build error",
+        "added wrangler",
+        "finished waitlist page",
+        "feat: add get started section and footer component",
+        "feat: add How It Works, Booking, and AI Capabilities sections",
+        "feat: add AI showcase section with analysis card component",
+        "feat: implement new landing page design",
+        "feat: add prettier and tailwindcss plugin, update styles across components",
+        "feat: add landing page",
+        "added new pages",
+        "added readme",
+        "first commit"
+      ],
+      "files": [
+        {
+          "path": "public/fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf b/public/fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf\nnew file mode 100644\nindex 0000000..cdd8476\nBinary files /dev/null and b/public/fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf differ"
+        },
+        {
+          "path": "public/fonts/OFL.txt",
+          "status": "added",
+          "additions": 93,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/OFL.txt b/public/fonts/OFL.txt\nnew file mode 100644\nindex 0000000..fc2b216\n--- /dev/null\n+++ b/public/fonts/OFL.txt\n@@ -0,0 +1,93 @@\n+Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)\n+\n+This Font Software is licensed under the SIL Open Font License, Version 1.1.\n+This license is copied below, and is also available with a FAQ at:\n+https://openfontlicense.org\n+\n+\n+-----------------------------------------------------------\n+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n+-----------------------------------------------------------\n+\n+PREAMBLE\n+The goals of the Open Font License (OFL) are to stimulate worldwide\n+development of collaborative font projects, to support the font creation\n+efforts of academic and linguistic communities, and to provide a free and\n+open framework in which fonts may be shared and improved in partnership\n+with others.\n+\n+The OFL allows the licensed fonts to be used, studied, modified and\n+redistributed freely as long as they are not sold by themselves. The\n+fonts, including any derivative works, can be bundled, embedded, \n+redistributed and/or sold with any software provided that any reserved\n+names are not used by derivative works. The fonts and derivatives,\n+however, cannot be released under any other type of license. The\n+requirement for fonts to remain under this license does not apply\n+to any document created using the fonts or their derivatives.\n+\n+DEFINITIONS\n+\"Font Software\" refers to the set of files released by the Copyright\n+Holder(s) under this license and clearly marked as such. This may\n+include source files, build scripts and documentation.\n+\n+\"Reserved Font Name\" refers to any names specified as such after the\n+copyright statement(s).\n+\n+\"Original Version\" refers to the collection of Font Software components as\n+distributed by the Copyright Holder(s).\n+\n+\"Modified Version\" refers to any derivative made by adding to, deleting,\n+or substituting -- in part or in whole -- any of the components of the\n+Original Version, by changing formats or by porting the Font Software to a\n+new environment.\n+\n+\"Author\" refers to any designer, engineer, programmer, technical\n+writer or other person who contributed to the Font Software.\n+\n+PERMISSION \u0026 CONDITIONS\n+Permission is hereby granted, free of charge, to any person obtaining\n+a copy of the Font Software, to use, study, copy, merge, embed, modify,\n+redistribute, and sell modified and unmodified copies of the Font\n+Software, subject to the following conditions:\n+\n+1) Neither the Font Software nor any of its individual components,\n+in Original or Modified Versions, may be sold by itself.\n+\n+2) Original or Modified Versions of the Font Software may be bundled,\n+redistributed and/or sold with any software, provided that each copy\n+contains the above copyright notice and this license. These can be\n+included either as stand-alone text files, human-readable headers or\n+in the appropriate machine-readable metadata fields within text or\n+binary files as long as those fields can be easily viewed by the user.\n+\n+3) No Modified Version of the Font Software may use the Reserved Font\n+Name(s) unless explicit written permission is granted by the corresponding\n+Copyright Holder. This restriction only applies to the primary font name as\n+presented to the users.\n+\n+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\n+Software shall not be used to promote, endorse or advertise any\n+Modified Version, except to acknowledge the contribution(s) of the\n+Copyright Holder(s) and the Author(s) or with their explicit written\n+permission.\n+\n+5) The Font Software, modified or unmodified, in part or in whole,\n+must be distributed entirely under this license, and must not be\n+distributed under any other license. The requirement for fonts to\n+remain under this license does not apply to any document created\n+using the Font Software.\n+\n+TERMINATION\n+This license becomes null and void if any of the above conditions are\n+not met.\n+\n+DISCLAIMER\n+THE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\n+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\n+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\n+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\n+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\n+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\n+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\n+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\n+OTHER DEALINGS IN THE FONT SOFTWARE."
+        },
+        {
+          "path": "public/fonts/README.txt",
+          "status": "added",
+          "additions": 169,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/README.txt b/public/fonts/README.txt\nnew file mode 100644\nindex 0000000..ceeb395\n--- /dev/null\n+++ b/public/fonts/README.txt\n@@ -0,0 +1,169 @@\n+Bricolage Grotesque Variable Font\n+=================================\n+\n+This download contains Bricolage Grotesque as both a variable font and static fonts.\n+\n+Bricolage Grotesque is a variable font with these axes:\n+  opsz\n+  wdth\n+  wght\n+\n+This means all the styles are contained in a single file:\n+  BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf\n+\n+If your app fully supports variable fonts, you can now pick intermediate styles\n+that aren’t available as static fonts. Not all apps support variable fonts, and\n+in those cases you can use the static font files for Bricolage Grotesque:\n+  static/BricolageGrotesque_Condensed-ExtraLight.ttf\n+  static/BricolageGrotesque_Condensed-Light.ttf\n+  static/BricolageGrotesque_Condensed-Regular.ttf\n+  static/BricolageGrotesque_Condensed-Medium.ttf\n+  static/BricolageGrotesque_Condensed-SemiBold.ttf\n+  static/BricolageGrotesque_Condensed-Bold.ttf\n+  static/BricolageGrotesque_Condensed-ExtraBold.ttf\n+  static/BricolageGrotesque_SemiCondensed-ExtraLight.ttf\n+  static/BricolageGrotesque_SemiCondensed-Light.ttf\n+  static/BricolageGrotesque_SemiCondensed-Regular.ttf\n+  static/BricolageGrotesque_SemiCondensed-Medium.ttf\n+  static/BricolageGrotesque_SemiCondensed-SemiBold.ttf\n+  static/BricolageGrotesque_SemiCondensed-Bold.ttf\n+  static/BricolageGrotesque_SemiCondensed-ExtraBold.ttf\n+  static/BricolageGrotesque-ExtraLight.ttf\n+  static/BricolageGrotesque-Light.ttf\n+  static/BricolageGrotesque-Regular.ttf\n+  static/BricolageGrotesque-Medium.ttf\n+  static/BricolageGrotesque-SemiBold.ttf\n+  static/BricolageGrotesque-Bold.ttf\n+  static/BricolageGrotesque-ExtraBold.ttf\n+  static/BricolageGrotesque_24pt_Condensed-ExtraLight.ttf\n+  static/BricolageGrotesque_24pt_Condensed-Light.ttf\n+  static/BricolageGrotesque_24pt_Condensed-Regular.ttf\n+  static/BricolageGrotesque_24pt_Condensed-Medium.ttf\n+  static/BricolageGrotesque_24pt_Condensed-SemiBold.ttf\n+  static/BricolageGrotesque_24pt_Condensed-Bold.ttf\n+  static/BricolageGrotesque_24pt_Condensed-ExtraBold.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-ExtraLight.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-Light.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-Regular.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-Medium.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-SemiBold.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-Bold.ttf\n+  static/BricolageGrotesque_24pt_SemiCondensed-ExtraBold.ttf\n+  static/BricolageGrotesque_24pt-ExtraLight.ttf\n+  static/BricolageGrotesque_24pt-Light.ttf\n+  static/BricolageGrotesque_24pt-Regular.ttf\n+  static/BricolageGrotesque_24pt-Medium.ttf\n+  static/BricolageGrotesque_24pt-SemiBold.ttf\n+  static/BricolageGrotesque_24pt-Bold.ttf\n+  static/BricolageGrotesque_24pt-ExtraBold.ttf\n+  static/BricolageGrotesque_36pt_Condensed-ExtraLight.ttf\n+  static/BricolageGrotesque_36pt_Condensed-Light.ttf\n+  static/BricolageGrotesque_36pt_Condensed-Regular.ttf\n+  static/BricolageGrotesque_36pt_Condensed-Medium.ttf\n+  static/BricolageGrotesque_36pt_Condensed-SemiBold.ttf\n+  static/BricolageGrotesque_36pt_Condensed-Bold.ttf\n+  static/BricolageGrotesque_36pt_Condensed-ExtraBold.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-ExtraLight.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-Light.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-Regular.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-Medium.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-SemiBold.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-Bold.ttf\n+  static/BricolageGrotesque_36pt_SemiCondensed-ExtraBold.ttf\n+  static/BricolageGrotesque_36pt-ExtraLight.ttf\n+  static/BricolageGrotesque_36pt-Light.ttf\n+  static/BricolageGrotesque_36pt-Regular.ttf\n+  static/BricolageGrotesque_36pt-Medium.ttf\n+  static/BricolageGrotesque_36pt-SemiBold.ttf\n+  static/BricolageGrotesque_36pt-Bold.ttf\n+  static/BricolageGrotesque_36pt-ExtraBold.ttf\n+  static/BricolageGrotesque_48pt_Condensed-ExtraLight.ttf\n+  static/BricolageGrotesque_48pt_Condensed-Light.ttf\n+  static/BricolageGrotesque_48pt_Condensed-Regular.ttf\n+  static/BricolageGrotesque_48pt_Condensed-Medium.ttf\n+  static/BricolageGrotesque_48pt_Condensed-SemiBold.ttf\n+  static/BricolageGrotesque_48pt_Condensed-Bold.ttf\n+  static/BricolageGrotesque_48pt_Condensed-ExtraBold.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-ExtraLight.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-Light.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-Regular.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-Medium.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-SemiBold.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-Bold.ttf\n+  static/BricolageGrotesque_48pt_SemiCondensed-ExtraBold.ttf\n+  static/BricolageGrotesque_48pt-ExtraLight.ttf\n+  static/BricolageGrotesque_48pt-Light.ttf\n+  static/BricolageGrotesque_48pt-Regular.ttf\n+  static/BricolageGrotesque_48pt-Medium.ttf\n+  static/BricolageGrotesque_48pt-SemiBold.ttf\n+  static/BricolageGrotesque_48pt-Bold.ttf\n+  static/BricolageGrotesque_48pt-ExtraBold.ttf\n+  static/BricolageGrotesque_72pt_Condensed-ExtraLight.ttf\n+  static/BricolageGrotesque_72pt_Condensed-Light.ttf\n+  static/BricolageGrotesque_72pt_Condensed-Regular.ttf\n+  static/BricolageGrotesque_72pt_Condensed-Medium.ttf\n+  static/BricolageGrotesque_72pt_Condensed-SemiBold.ttf\n+  static/BricolageGrotesque_72pt_Condensed-Bold.ttf\n+  static/BricolageGrotesque_72pt_Condensed-ExtraBold.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-ExtraLight.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-Light.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-Regular.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-Medium.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-SemiBold.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-Bold.ttf\n+  static/BricolageGrotesque_72pt_SemiCondensed-ExtraBold.ttf\n+  static/BricolageGrotesque_72pt-ExtraLight.ttf\n+  static/BricolageGrotesque_72pt-Light.ttf\n+  static/BricolageGrotesque_72pt-Regular.ttf\n+  static/BricolageGrotesque_72pt-Medium.ttf\n+  static/BricolageGrotesque_72pt-SemiBold.ttf\n+  static/BricolageGrotesque_72pt-Bold.ttf\n+  static/BricolageGrotesque_72pt-ExtraBold.ttf\n+\n+Get started\n+-----------\n+\n+1. Install the font files you want to use\n+\n+2. Use your app's font picker to view the font family and all the\n+available styles\n+\n+Learn more about variable fonts\n+-------------------------------\n+\n+  https://developers.google.com/web/fundamentals/design-and-ux/typography/variable-fonts\n+  https://variablefonts.typenetwork.com\n+  https://medium.com/variable-fonts\n+\n+In desktop apps\n+\n+  https://theblog.adobe.com/can-variable-fonts-illustrator-cc\n+  https://helpx.adobe.com/nz/photoshop/using/fonts.html#variable_fonts\n+\n+Online\n+\n+  https://developers.google.com/fonts/docs/getting_started\n+  https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Fonts/Variable_Fonts_Guide\n+  https://developer.microsoft.com/en-us/microsoft-edge/testdrive/demos/variable-fonts\n+\n+Installing fonts\n+\n+  MacOS: https://support.apple.com/en-us/HT201749\n+  Linux: https://www.google.com/search?q=how+to+install+a+font+on+gnu%2Blinux\n+  Windows: https://support.microsoft.com/en-us/help/314960/how-to-install-or-remove-a-font-in-windows\n+\n+Android Apps\n+\n+  https://developers.google.com/fonts/docs/android\n+  https://developer.android.com/guide/topics/ui/look-and-feel/downloadable-fonts\n+\n+License\n+-------\n+Please read the full license text (OFL.txt) to understand the permissions,\n+restrictions and requirements for usage, redistribution, and modification.\n+\n+You can use them in your products \u0026 projects – print or digital,\n+commercial or otherwise.\n+\n+This isn't legal advice, please consider consulting a lawyer and see the full\n+license for all details."
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque-Bold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque-Bold.ttf b/public/fonts/static/BricolageGrotesque-Bold.ttf\nnew file mode 100644\nindex 0000000..f3b1ded\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque-Bold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque-ExtraBold.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque-ExtraBold.ttf b/public/fonts/static/BricolageGrotesque-ExtraBold.ttf\nnew file mode 100644\nindex 0000000..edbecdf\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque-ExtraBold.ttf differ"
+        },
+        {
+          "path": "public/fonts/static/BricolageGrotesque-ExtraLight.ttf",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/fonts/static/BricolageGrotesque-ExtraLight.ttf b/public/fonts/static/BricolageGrotesque-ExtraLight.ttf\nnew file mode 100644\nindex 0000000..2bc4738\nBinary files /dev/null and b/public/fonts/static/BricolageGrotesque-ExtraLight.ttf differ"
+        }
+      ],
+      "truncated": true
+    },
+    "media-and-icons-integration": {
+      "branch": "staging",
+      "to": "c8f62a91b669c86d2a4651423041b63462f06f02",
+      "generatedAt": "2026-12-26T13:20:18Z",
+      "subjects": [
+        "feat(staging): add pre-signup onboarding, Gate G3 AI consent, Feed, Clinician Review, and B2B Connect",
+        "Add dashboard component pattern",
+        "test intersync",
+        "fixed build errors",
+        "added new screens",
+        "updated waitlist",
+        "fixed absolute position",
+        "reduced by 3vh",
+        "increased by 5vh",
+        "updated screen size",
+        "fixed wailist page",
+        "feat: add responsive design to landing page components",
+        "remove src from config",
+        "updated config files",
+        "fixed build error",
+        "added wrangler",
+        "finished waitlist page",
+        "feat: add get started section and footer component",
+        "feat: add How It Works, Booking, and AI Capabilities sections",
+        "feat: add AI showcase section with analysis card component",
+        "feat: implement new landing page design",
+        "feat: add prettier and tailwindcss plugin, update styles across components",
+        "feat: add landing page",
+        "added new pages",
+        "added readme",
+        "first commit"
+      ],
+      "files": [
+        {
+          "path": "public/img/ai-analysis.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/ai-analysis.jpg b/public/img/ai-analysis.jpg\nnew file mode 100644\nindex 0000000..cd22878\nBinary files /dev/null and b/public/img/ai-analysis.jpg differ"
+        },
+        {
+          "path": "public/img/decorations/home-hero-line-w-1.svg",
+          "status": "added",
+          "additions": 3,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/decorations/home-hero-line-w-1.svg b/public/img/decorations/home-hero-line-w-1.svg\nnew file mode 100644\nindex 0000000..a7e0f2c\n--- /dev/null\n+++ b/public/img/decorations/home-hero-line-w-1.svg\n@@ -0,0 +1,3 @@\n+\u003csvg width=\"563\" height=\"382\" viewBox=\"0 0 563 382\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M476.772 -842C535.529 -514.844 595.382 142.507 364.741 154.664C134.1 166.821 17.4614 -381.931 -12.0275 -657.827C83.2191 -368.9 218.671 235.015 -1.49362 339.265C-221.658 443.514 -411.394 -272.29 -478.741 -643.224\" stroke=\"#35200C\" stroke-opacity=\"0.1\" stroke-width=\"64\"/\u003e\n+\u003c/svg\u003e"
+        },
+        {
+          "path": "public/img/svg/facebook.svg",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/svg/facebook.svg b/public/img/svg/facebook.svg\nnew file mode 100644\nindex 0000000..7cfa1bc\n--- /dev/null\n+++ b/public/img/svg/facebook.svg\n@@ -0,0 +1,4 @@\n+\u003csvg width=\"52\" height=\"52\" viewBox=\"0 0 52 52\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M0 26C0 40.3594 11.6406 52 26 52C40.3594 52 52 40.3594 52 26C52 11.6406 40.3594 0 26 0C11.6406 0 0 11.6406 0 26Z\" fill=\"#1877F2\"/\u003e\n+\u003cpath d=\"M39 26C39 18.85 33.15 13 26 13C18.85 13 13 18.85 13 26C13 32.5 17.7125 37.8625 23.8875 38.8375V29.7375H20.6375V26H23.8875V23.075C23.8875 19.825 25.8375 18.0375 28.7625 18.0375C30.225 18.0375 31.6875 18.3625 31.6875 18.3625V21.6125H30.0625C28.4375 21.6125 27.95 22.5875 27.95 23.5625V26H31.525L30.875 29.7375H27.7875V39C34.2875 38.025 39 32.5 39 26Z\" fill=\"white\"/\u003e\n+\u003c/svg\u003e"
+        },
+        {
+          "path": "public/img/svg/instagram.svg",
+          "status": "added",
+          "additions": 6,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/svg/instagram.svg b/public/img/svg/instagram.svg\nnew file mode 100644\nindex 0000000..9b10663\n--- /dev/null\n+++ b/public/img/svg/instagram.svg\n@@ -0,0 +1,6 @@\n+\u003csvg width=\"52\" height=\"52\" viewBox=\"0 0 52 52\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M0 26C0 40.3594 11.6406 52 26 52C40.3594 52 52 40.3594 52 26C52 11.6406 40.3594 0 26 0C11.6406 0 0 11.6406 0 26Z\" fill=\"#F00073\"/\u003e\n+\u003cpath d=\"M26.0002 14.9502C29.5752 14.9502 30.0627 14.9502 31.5252 14.9502C32.8252 14.9502 33.4752 15.2752 33.9627 15.4377C34.6127 15.7627 35.1002 15.9252 35.5877 16.4127C36.0752 16.9002 36.4002 17.3877 36.5627 18.0377C36.7252 18.5252 36.8877 19.1752 37.0502 20.4752C37.0502 21.9377 37.0502 22.2627 37.0502 26.0002C37.0502 29.7377 37.0502 30.0627 37.0502 31.5252C37.0502 32.8252 36.7252 33.4752 36.5627 33.9627C36.2377 34.6127 36.0752 35.1002 35.5877 35.5877C35.1002 36.0752 34.6127 36.4002 33.9627 36.5627C33.4752 36.7252 32.8252 36.8877 31.5252 37.0502C30.0627 37.0502 29.7377 37.0502 26.0002 37.0502C22.2627 37.0502 21.9377 37.0502 20.4752 37.0502C19.1752 37.0502 18.5252 36.7252 18.0377 36.5627C17.3877 36.2377 16.9002 36.0752 16.4127 35.5877C15.9252 35.1002 15.6002 34.6127 15.4377 33.9627C15.2752 33.4752 15.1127 32.8252 14.9502 31.5252C14.9502 30.0627 14.9502 29.7377 14.9502 26.0002C14.9502 22.2627 14.9502 21.9377 14.9502 20.4752C14.9502 19.1752 15.2752 18.5252 15.4377 18.0377C15.7627 17.3877 15.9252 16.9002 16.4127 16.4127C16.9002 15.9252 17.3877 15.6002 18.0377 15.4377C18.5252 15.2752 19.1752 15.1127 20.4752 14.9502C21.9377 14.9502 22.4252 14.9502 26.0002 14.9502ZM26.0002 12.5127C22.2627 12.5127 21.9377 12.5127 20.4752 12.5127C19.0127 12.5127 18.0377 12.8377 17.2252 13.1627C16.4127 13.4877 15.6002 13.9752 14.7877 14.7877C13.9752 15.6002 13.6502 16.2502 13.1627 17.2252C12.8377 18.0377 12.6752 19.0127 12.5127 20.4752C12.5127 21.9377 12.5127 22.4252 12.5127 26.0002C12.5127 29.7377 12.5127 30.0627 12.5127 31.5252C12.5127 32.9877 12.8377 33.9627 13.1627 34.7752C13.4877 35.5877 13.9752 36.4002 14.7877 37.2127C15.6002 38.0252 16.2502 38.3502 17.2252 38.8377C18.0377 39.1627 19.0127 39.3252 20.4752 39.4877C21.9377 39.4877 22.4252 39.4877 26.0002 39.4877C29.5752 39.4877 30.0627 39.4877 31.5252 39.4877C32.9877 39.4877 33.9627 39.1627 34.7752 38.8377C35.5877 38.5127 36.4002 38.0252 37.2127 37.2127C38.0252 36.4002 38.3502 35.7502 38.8377 34.7752C39.1627 33.9627 39.3252 32.9877 39.4877 31.5252C39.4877 30.0627 39.4877 29.5752 39.4877 26.0002C39.4877 22.4252 39.4877 21.9377 39.4877 20.4752C39.4877 19.0127 39.1627 18.0377 38.8377 17.2252C38.5127 16.4127 38.0252 15.6002 37.2127 14.7877C36.4002 13.9752 35.7502 13.6502 34.7752 13.1627C33.9627 12.8377 32.9877 12.6752 31.5252 12.5127C30.0627 12.5127 29.7377 12.5127 26.0002 12.5127Z\" fill=\"white\"/\u003e\n+\u003cpath d=\"M26.0002 19.0127C22.1002 19.0127 19.0127 22.1002 19.0127 26.0002C19.0127 29.9002 22.1002 32.9877 26.0002 32.9877C29.9002 32.9877 32.9877 29.9002 32.9877 26.0002C32.9877 22.1002 29.9002 19.0127 26.0002 19.0127ZM26.0002 30.5502C23.5627 30.5502 21.4502 28.6002 21.4502 26.0002C21.4502 23.5627 23.4002 21.4502 26.0002 21.4502C28.4377 21.4502 30.5502 23.4002 30.5502 26.0002C30.5502 28.4377 28.4377 30.5502 26.0002 30.5502Z\" fill=\"white\"/\u003e\n+\u003cpath d=\"M33.1502 20.4752C34.0477 20.4752 34.7752 19.7477 34.7752 18.8502C34.7752 17.9527 34.0477 17.2252 33.1502 17.2252C32.2527 17.2252 31.5252 17.9527 31.5252 18.8502C31.5252 19.7477 32.2527 20.4752 33.1502 20.4752Z\" fill=\"white\"/\u003e\n+\u003c/svg\u003e"
+        },
+        {
+          "path": "public/img/svg/linkedin.svg",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "patch": "diff --git a/public/img/svg/linkedin.svg b/public/img/svg/linkedin.svg\nnew file mode 100644\nindex 0000000..338121f\n--- /dev/null\n+++ b/public/img/svg/linkedin.svg\n@@ -0,0 +1,4 @@\n+\u003csvg width=\"52\" height=\"52\" viewBox=\"0 0 52 52\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n+\u003cpath d=\"M0 26C0 40.3594 11.6406 52 26 52C40.3594 52 52 40.3594 52 26C52 11.6406 40.3594 0 26 0C11.6406 0 0 11.6406 0 26Z\" fill=\"#2867B2\"/\u003e\n+\u003cpath d=\"M18.85 39H13.325V21.6125H18.85V39ZM16.0875 19.175C14.3 19.175 13 17.875 13 16.0875C13 14.3 14.4625 13 16.0875 13C17.875 13 19.175 14.3 19.175 16.0875C19.175 17.875 17.875 19.175 16.0875 19.175ZM39 39H33.475V29.575C33.475 26.8125 32.3375 26 30.7125 26C29.0875 26 27.4625 27.3 27.4625 29.7375V39H21.9375V21.6125H27.1375V24.05C27.625 22.9125 29.575 21.125 32.3375 21.125C35.425 21.125 38.675 22.9125 38.675 28.275V39H39Z\" fill=\"white\"/\u003e\n+\u003c/svg\u003e"
+        }
+      ],
+      "truncated": true
+    },
+    "package-json-setup": {
+      "branch": "staging",
+      "to": "c8f62a91b669c86d2a4651423041b63462f06f02",
+      "generatedAt": "2026-12-26T13:20:18Z",
+      "subjects": [
+        "feat(staging): add pre-signup onboarding, Gate G3 AI consent, Feed, Clinician Review, and B2B Connect",
+        "Add dashboard component pattern",
+        "test intersync",
+        "fixed build errors",
+        "added new screens",
+        "updated waitlist",
+        "fixed absolute position",
+        "reduced by 3vh",
+        "increased by 5vh",
+        "updated screen size",
+        "fixed wailist page",
+        "feat: add responsive design to landing page components",
+        "remove src from config",
+        "updated config files",
+        "fixed build error",
+        "added wrangler",
+        "finished waitlist page",
+        "feat: add get started section and footer component",
+        "feat: add How It Works, Booking, and AI Capabilities sections",
+        "feat: add AI showcase section with analysis card component",
+        "feat: implement new landing page design",
+        "feat: add prettier and tailwindcss plugin, update styles across components",
+        "feat: add landing page",
+        "added new pages",
+        "added readme",
+        "first commit"
+      ],
+      "files": [
+        {
+          "path": "package.json",
+          "status": "added",
+          "additions": 73,
+          "deletions": 0,
+          "patch": "diff --git a/package.json b/package.json\nnew file mode 100644\nindex 0000000..0d04dd0\n--- /dev/null\n+++ b/package.json\n@@ -0,0 +1,73 @@\n+{\n+  \"name\": \"elora-pwa\",\n+  \"private\": true,\n+  \"version\": \"0.0.0\",\n+  \"type\": \"module\",\n+  \"scripts\": {\n+    \"clean\": \"git clean -xdf .cache .turbo dist node_modules\",\n+    \"dev\": \"vite\",\n+    \"dev:staging\": \"vite --mode staging\",\n+    \"build\": \"tsc -b \u0026\u0026 vite build\",\n+    \"build:staging\": \"tsc -b \u0026\u0026 vite build --mode staging\",\n+    \"lint\": \"eslint .\",\n+    \"preview\": \"vite preview\",\n+    \"routes:gen\": \"tsr generate\",\n+    \"routes:watch\": \"tsr watch\",\n+    \"generate-routes\": \"vite --mode generate-routes\"\n+  },\n+  \"dependencies\": {\n+    \"@hookform/resolvers\": \"^5.2.2\",\n+    \"@radix-ui/react-checkbox\": \"^1.3.2\",\n+    \"@radix-ui/react-dialog\": \"^1.1.15\",\n+    \"@radix-ui/react-label\": \"^2.1.7\",\n+    \"@radix-ui/react-progress\": \"^1.1.7\",\n+    \"@radix-ui/react-select\": \"^2.2.5\",\n+    \"@radix-ui/react-separator\": \"^1.1.7\",\n+    \"@radix-ui/react-slot\": \"^1.2.3\",\n+    \"@radix-ui/react-switch\": \"^1.2.5\",\n+    \"@radix-ui/react-tabs\": \"^1.1.12\",\n+    \"@sentry/react\": \"^9.38.0\",\n+    \"@tailwindcss/postcss\": \"^4.1.11\",\n+    \"@tailwindcss/vite\": \"^4.1.11\",\n+    \"@tanstack/react-query\": \"^5.83.0\",\n+    \"@tanstack/react-query-devtools\": \"^5.83.0\",\n+    \"@tanstack/react-router\": \"^1.127.3\",\n+    \"class-variance-authority\": \"^0.7.1\",\n+    \"clsx\": \"^2.1.1\",\n+    \"googleapis\": \"^166.0.0\",\n+    \"lucide-react\": \"^0.525.0\",\n+    \"react\": \"^19.1.0\",\n+    \"react-dom\": \"^19.1.0\",\n+    \"react-hook-form\": \"^7.65.0\",\n+    \"react-router-dom\": \"^7.6.3\",\n+    \"sonner\": \"^2.0.6\",\n+    \"tailwind-merge\": \"^3.3.1\",\n+    \"wrangler\": \"^4.47.0\",\n+    \"zod\": \"^4.0.5\",\n+    \"zustand\": \"^5.0.6\"\n+  },\n+  \"devDependencies\": {\n+    \"@eslint/js\": \"^9.30.1\",\n+    \"@tanstack/router-cli\": \"^1.127.8\",\n+    \"@tanstack/router-devtools\": \"^1.127.8\",\n+    \"@types/react\": \"^19.1.8\",\n+    \"@types/react-dom\": \"^19.1.6\",\n+    \"@types/serviceworker\": \"^0.0.141\",\n+    \"@vitejs/plugin-react\": \"^4.6.0\",\n+    \"autoprefixer\": \"^10.4.21\",\n+    \"eslint\": \"^9.30.1\",\n+    \"eslint-plugin-react-hooks\": \"^5.2.0\",\n+    \"eslint-plugin-react-refresh\": \"^0.4.20\",\n+    \"globals\": \"^16.3.0\",\n+    \"postcss\": \"^8.5.6\",\n+    \"prettier\": \"^3.6.2\",\n+    \"prettier-plugin-tailwindcss\": \"^0.7.1\",\n+    \"tailwindcss\": \"^4.1.11\",\n+    \"tw-animate-css\": \"^1.3.5\",\n+    \"typescript\": \"~5.8.3\",\n+    \"typescript-eslint\": \"^8.35.1\",\n+    \"vite\": \"^7.0.4\",\n+    \"vite-plugin-pwa\": \"^1.0.1\",\n+    \"workbox-window\": \"^7.3.0\"\n+  }\n+}"
+        }
+      ],
+      "truncated": true
+    },
+    "project-structure-and-configuration": {
+      "branch": "staging",
+      "to": "c8f62a91b669c86d2a4651423041b63462f06f02",
+      "generatedAt": "2026-12-26T13:20:18Z",
+      "subjects": [
+        "feat(staging): add pre-signup onboarding, Gate G3 AI consent, Feed, Clinician Review, and B2B Connect",
+        "Add dashboard component pattern",
+        "test intersync",
+        "fixed build errors",
+        "added new screens",
+        "updated waitlist",
+        "fixed absolute position",
+        "reduced by 3vh",
+        "increased by 5vh",
+        "updated screen size",
+        "fixed wailist page",
+        "feat: add responsive design to landing page components",
+        "remove src from config",
+        "updated config files",
+        "fixed build error",
+        "added wrangler",
+        "finished waitlist page",
+        "feat: add get started section and footer component",
+        "feat: add How It Works, Booking, and AI Capabilities sections",
+        "feat: add AI showcase section with analysis card component",
+        "feat: implement new landing page design",
+        "feat: add prettier and tailwindcss plugin, update styles across components",
+        "feat: add landing page",
+        "added new pages",
+        "added readme",
+        "first commit"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "status": "added",
+          "additions": 68,
+          "deletions": 0,
+          "patch": "diff --git a/README.md b/README.md\nnew file mode 100644\nindex 0000000..12abe96\n--- /dev/null\n+++ b/README.md\n@@ -0,0 +1,68 @@\n+# Elora PWA\n+\n+Elora is a Progressive Web App (PWA) for AI-powered skin analysis and diagnosis. Users can upload or capture a photo of their skin, describe their symptoms, and receive an instant AI-driven analysis. Elora is designed for accessibility, privacy, and ease of use, and works seamlessly on both desktop and mobile devices.\n+\n+## Features\n+\n+- **AI Skin Analysis:** Upload or take a photo and describe symptoms to get an instant AI-powered diagnosis.\n+- **Symptom Input:** Add symptoms manually or with quick-add buttons.\n+- **Step-by-Step Feedback:** See real-time progress as your data is analyzed.\n+- **Modern UI:** Clean, responsive design with accessibility in mind.\n+- **Medical Disclaimer:** Results are informational and not a substitute for professional medical advice.\n+\n+## Getting Started\n+\n+### 1. Clone the Repository\n+\n+```sh\n+git clone \u003crepo-url\u003e\n+cd elora-pwa\n+```\n+\n+### 2. Install Dependencies\n+\n+```sh\n+pnpm install\n+```\n+\n+### 3. Start the Development Server\n+\n+```sh\n+pnpm dev\n+```\n+\n+The app will be available at [http://localhost:5173](http://localhost:5173) (or the port shown in your terminal).\n+\n+### 4. Build for Production\n+\n+```sh\n+pnpm build\n+```\n+\n+The production-ready files will be in the `dist/` directory.\n+\n+### 5. Preview the Production Build\n+\n+```sh\n+pnpm preview\n+```\n+\n+## Project Structure\n+\n+- `src/components/` — UI components, including the scan screen and result display\n+- `src/features/diagnosis/` — Diagnosis logic, API calls, and types\n+- `src/stores/` — State management (e.g., for diagnosis results)\n+- `src/lib/` — API client and configuration\n+\n+## Configuration\n+\n+- API endpoint and other settings are managed in `src/lib/config.ts`.\n+- Authentication tokens are stored in local storage under the key defined in `src/constants.ts`.\n+\n+## Disclaimer\n+\n+**Elora is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider with any questions you may have regarding a medical condition.**\n+\n+---\n+\n+For questions or contributions, please open an issue or pull request on the repository."
+        }
+      ],
+      "truncated": true
+    }
+  }
+}

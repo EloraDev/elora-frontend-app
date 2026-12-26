@@ -1,0 +1,52 @@
+[
+  {
+    "id": "01",
+    "title": "Implement Dashboard Components",
+    "status": "complete",
+    "goal": "To create reusable and modular components for the dashboard page in the application.",
+    "tasks": [
+      "Create a DashboardPanel component",
+      "Create a MetricCard component",
+      "Create a MiniMetric component",
+      "Create a ProgressRow component",
+      "Create a TreatmentRoutineCard component",
+      "Update DashboardHomePage to use the new components"
+    ],
+    "concept": "Modular React Components",
+    "sonaMapping": "",
+    "studyPath": [
+      "React",
+      "Component Design",
+      "User Interface"
+    ],
+    "questions": [
+      {
+        "question": "What is the purpose of the DashboardPanel component?",
+        "answer": "The DashboardPanel component is used to create a reusable section on the dashboard with a title and optional action."
+      },
+      {
+        "question": "How are icons incorporated in the MetricCard component?",
+        "answer": "Icons are passed as props and styled with an optional className for customization."
+      }
+    ],
+    "completionQuestions": [
+      {
+        "question": "What changes were made to the DashboardHomePage component?",
+        "answer": "DashboardHomePage now imports and utilizes the new DashboardPanel, MetricCard, MiniMetric, ProgressRow, and TreatmentRoutineCard components in place of inline components."
+      },
+      {
+        "question": "Which components replaced the StatCard component previously used?",
+        "answer": "The StatCard component is replaced with the MetricCard component."
+      }
+    ],
+    "files": [
+      "src/components/dashboard/dashboard-panel.tsx",
+      "src/components/dashboard/index.ts",
+      "src/components/dashboard/metric-card.tsx",
+      "src/components/dashboard/mini-metric.tsx",
+      "src/components/dashboard/progress-row.tsx",
+      "src/components/dashboard/treatment-routine-card.tsx",
+      "src/features/dashboard/pages/DashboardHome.tsx"
+    ]
+  }
+]
