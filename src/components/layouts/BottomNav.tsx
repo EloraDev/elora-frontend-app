@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { cn } from "../../lib/utils";
-import { Home, Brain, Calendar, FileText, User } from "lucide-react";
+import { Home, PlaySquare, Camera, ClipboardCheck, User } from "lucide-react";
 
 interface BottomNavProps {
   className?: string;
@@ -13,19 +13,19 @@ const navItems = [
     icon: Home,
   },
   {
-    name: "Diagnosis",
+    name: "Feed",
+    href: "/dashboard/feed",
+    icon: PlaySquare,
+  },
+  {
+    name: "Check-In",
     href: "/dashboard/scan",
-    icon: Brain,
+    icon: Camera,
   },
   {
-    name: "Bookings",
-    href: "/dashboard/appointments",
-    icon: Calendar,
-  },
-  {
-    name: "History",
-    href: "/dashboard/history",
-    icon: FileText,
+    name: "Review",
+    href: "/dashboard/clinician-review",
+    icon: ClipboardCheck,
   },
   {
     name: "Profile",

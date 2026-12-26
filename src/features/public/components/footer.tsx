@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Linkedin, Mail, Twitter } from "lucide-react";
+import { BrandLogo } from "../../../components/brand/BrandLogo";
 
 function Footer() {
   return (
@@ -7,7 +8,7 @@ function Footer() {
         <div className="mb-12 flex flex-wrap gap-8">
           {/* COLUMN ----1 */}
           <div className="w-96 space-y-4">
-            <h3 className="text-[28px] font-semibold">Elora</h3>
+            <BrandLogo className="h-9 w-auto brightness-0 invert" />
             <p className="font-inter text-base leading-6.5 text-(--color-gray-blue)">
               AI-powered teledermatology platform connecting patients with
               licensed dermatologists for expert skin care.

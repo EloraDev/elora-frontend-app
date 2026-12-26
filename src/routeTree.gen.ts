@@ -20,6 +20,9 @@ import { Route as dashboardDashboardScanRouteImport } from './routes/(dashboard)
 import { Route as dashboardDashboardResultRouteImport } from './routes/(dashboard)/dashboard/result'
 import { Route as dashboardDashboardRecordsRouteImport } from './routes/(dashboard)/dashboard/records'
 import { Route as dashboardDashboardProfileRouteImport } from './routes/(dashboard)/dashboard/profile'
+import { Route as dashboardDashboardFeedRouteImport } from './routes/(dashboard)/dashboard/feed'
+import { Route as dashboardDashboardClinicianReviewRouteImport } from './routes/(dashboard)/dashboard/clinician-review'
+import { Route as dashboardDashboardB2bConnectRouteImport } from './routes/(dashboard)/dashboard/b2b-connect'
 import { Route as dashboardDashboardAppointmentsRouteImport } from './routes/(dashboard)/dashboard/appointments'
 import { Route as authAuthSignupRouteImport } from './routes/(auth)/auth/signup'
 import { Route as authAuthLoginRouteImport } from './routes/(auth)/auth/login'
@@ -31,6 +34,9 @@ import { Route as dashboardDashboardResultIndexRouteImport } from './routes/(das
 import { Route as dashboardDashboardRecordsIndexRouteImport } from './routes/(dashboard)/dashboard/records/index'
 import { Route as dashboardDashboardProfileIndexRouteImport } from './routes/(dashboard)/dashboard/profile/index'
 import { Route as dashboardDashboardHistoryIndexRouteImport } from './routes/(dashboard)/dashboard/history/index'
+import { Route as dashboardDashboardFeedIndexRouteImport } from './routes/(dashboard)/dashboard/feed/index'
+import { Route as dashboardDashboardClinicianReviewIndexRouteImport } from './routes/(dashboard)/dashboard/clinician-review/index'
+import { Route as dashboardDashboardB2bConnectIndexRouteImport } from './routes/(dashboard)/dashboard/b2b-connect/index'
 import { Route as dashboardDashboardAppointmentsIndexRouteImport } from './routes/(dashboard)/dashboard/appointments/index'
 import { Route as publicPublicOnboardingPaymentRouteImport } from './routes/(public)/_public/onboarding/payment'
 import { Route as publicPublicOnboardingBookingRouteImport } from './routes/(public)/_public/onboarding/booking'
@@ -88,6 +94,23 @@ const dashboardDashboardProfileRoute =
   dashboardDashboardProfileRouteImport.update({
     id: '/profile',
     path: '/profile',
+    getParentRoute: () => dashboardDashboardRoute,
+  } as any)
+const dashboardDashboardFeedRoute = dashboardDashboardFeedRouteImport.update({
+  id: '/feed',
+  path: '/feed',
+  getParentRoute: () => dashboardDashboardRoute,
+} as any)
+const dashboardDashboardClinicianReviewRoute =
+  dashboardDashboardClinicianReviewRouteImport.update({
+    id: '/clinician-review',
+    path: '/clinician-review',
+    getParentRoute: () => dashboardDashboardRoute,
+  } as any)
+const dashboardDashboardB2bConnectRoute =
+  dashboardDashboardB2bConnectRouteImport.update({
+    id: '/b2b-connect',
+    path: '/b2b-connect',
     getParentRoute: () => dashboardDashboardRoute,
   } as any)
 const dashboardDashboardAppointmentsRoute =
@@ -154,6 +177,24 @@ const dashboardDashboardHistoryIndexRoute =
     path: '/history/',
     getParentRoute: () => dashboardDashboardRoute,
   } as any)
+const dashboardDashboardFeedIndexRoute =
+  dashboardDashboardFeedIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => dashboardDashboardFeedRoute,
+  } as any)
+const dashboardDashboardClinicianReviewIndexRoute =
+  dashboardDashboardClinicianReviewIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => dashboardDashboardClinicianReviewRoute,
+  } as any)
+const dashboardDashboardB2bConnectIndexRoute =
+  dashboardDashboardB2bConnectIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => dashboardDashboardB2bConnectRoute,
+  } as any)
 const dashboardDashboardAppointmentsIndexRoute =
   dashboardDashboardAppointmentsIndexRouteImport.update({
     id: '/',
@@ -191,6 +232,9 @@ export interface FileRoutesByFullPath {
   '/auth/login': typeof authAuthLoginRoute
   '/auth/signup': typeof authAuthSignupRoute
   '/dashboard/appointments': typeof dashboardDashboardAppointmentsRouteWithChildren
+  '/dashboard/b2b-connect': typeof dashboardDashboardB2bConnectRouteWithChildren
+  '/dashboard/clinician-review': typeof dashboardDashboardClinicianReviewRouteWithChildren
+  '/dashboard/feed': typeof dashboardDashboardFeedRouteWithChildren
   '/dashboard/profile': typeof dashboardDashboardProfileRouteWithChildren
   '/dashboard/records': typeof dashboardDashboardRecordsRouteWithChildren
   '/dashboard/result': typeof dashboardDashboardResultRouteWithChildren
@@ -201,6 +245,9 @@ export interface FileRoutesByFullPath {
   '/onboarding/booking': typeof publicPublicOnboardingBookingRoute
   '/onboarding/payment': typeof publicPublicOnboardingPaymentRoute
   '/dashboard/appointments/': typeof dashboardDashboardAppointmentsIndexRoute
+  '/dashboard/b2b-connect/': typeof dashboardDashboardB2bConnectIndexRoute
+  '/dashboard/clinician-review/': typeof dashboardDashboardClinicianReviewIndexRoute
+  '/dashboard/feed/': typeof dashboardDashboardFeedIndexRoute
   '/dashboard/history': typeof dashboardDashboardHistoryIndexRoute
   '/dashboard/profile/': typeof dashboardDashboardProfileIndexRoute
   '/dashboard/records/': typeof dashboardDashboardRecordsIndexRoute
@@ -221,6 +268,9 @@ export interface FileRoutesByTo {
   '/onboarding/booking': typeof publicPublicOnboardingBookingRoute
   '/onboarding/payment': typeof publicPublicOnboardingPaymentRoute
   '/dashboard/appointments': typeof dashboardDashboardAppointmentsIndexRoute
+  '/dashboard/b2b-connect': typeof dashboardDashboardB2bConnectIndexRoute
+  '/dashboard/clinician-review': typeof dashboardDashboardClinicianReviewIndexRoute
+  '/dashboard/feed': typeof dashboardDashboardFeedIndexRoute
   '/dashboard/history': typeof dashboardDashboardHistoryIndexRoute
   '/dashboard/profile': typeof dashboardDashboardProfileIndexRoute
   '/dashboard/records': typeof dashboardDashboardRecordsIndexRoute
@@ -239,6 +289,9 @@ export interface FileRoutesById {
   '/(auth)/auth/login': typeof authAuthLoginRoute
   '/(auth)/auth/signup': typeof authAuthSignupRoute
   '/(dashboard)/dashboard/appointments': typeof dashboardDashboardAppointmentsRouteWithChildren
+  '/(dashboard)/dashboard/b2b-connect': typeof dashboardDashboardB2bConnectRouteWithChildren
+  '/(dashboard)/dashboard/clinician-review': typeof dashboardDashboardClinicianReviewRouteWithChildren
+  '/(dashboard)/dashboard/feed': typeof dashboardDashboardFeedRouteWithChildren
   '/(dashboard)/dashboard/profile': typeof dashboardDashboardProfileRouteWithChildren
   '/(dashboard)/dashboard/records': typeof dashboardDashboardRecordsRouteWithChildren
   '/(dashboard)/dashboard/result': typeof dashboardDashboardResultRouteWithChildren
@@ -250,6 +303,9 @@ export interface FileRoutesById {
   '/(public)/_public/onboarding/booking': typeof publicPublicOnboardingBookingRoute
   '/(public)/_public/onboarding/payment': typeof publicPublicOnboardingPaymentRoute
   '/(dashboard)/dashboard/appointments/': typeof dashboardDashboardAppointmentsIndexRoute
+  '/(dashboard)/dashboard/b2b-connect/': typeof dashboardDashboardB2bConnectIndexRoute
+  '/(dashboard)/dashboard/clinician-review/': typeof dashboardDashboardClinicianReviewIndexRoute
+  '/(dashboard)/dashboard/feed/': typeof dashboardDashboardFeedIndexRoute
   '/(dashboard)/dashboard/history/': typeof dashboardDashboardHistoryIndexRoute
   '/(dashboard)/dashboard/profile/': typeof dashboardDashboardProfileIndexRoute
   '/(dashboard)/dashboard/records/': typeof dashboardDashboardRecordsIndexRoute
@@ -268,6 +324,9 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/signup'
     | '/dashboard/appointments'
+    | '/dashboard/b2b-connect'
+    | '/dashboard/clinician-review'
+    | '/dashboard/feed'
     | '/dashboard/profile'
     | '/dashboard/records'
     | '/dashboard/result'
@@ -278,6 +337,9 @@ export interface FileRouteTypes {
     | '/onboarding/booking'
     | '/onboarding/payment'
     | '/dashboard/appointments/'
+    | '/dashboard/b2b-connect/'
+    | '/dashboard/clinician-review/'
+    | '/dashboard/feed/'
     | '/dashboard/history'
     | '/dashboard/profile/'
     | '/dashboard/records/'
@@ -298,6 +360,9 @@ export interface FileRouteTypes {
     | '/onboarding/booking'
     | '/onboarding/payment'
     | '/dashboard/appointments'
+    | '/dashboard/b2b-connect'
+    | '/dashboard/clinician-review'
+    | '/dashboard/feed'
     | '/dashboard/history'
     | '/dashboard/profile'
     | '/dashboard/records'
@@ -315,6 +380,9 @@ export interface FileRouteTypes {
     | '/(auth)/auth/login'
     | '/(auth)/auth/signup'
     | '/(dashboard)/dashboard/appointments'
+    | '/(dashboard)/dashboard/b2b-connect'
+    | '/(dashboard)/dashboard/clinician-review'
+    | '/(dashboard)/dashboard/feed'
     | '/(dashboard)/dashboard/profile'
     | '/(dashboard)/dashboard/records'
     | '/(dashboard)/dashboard/result'
@@ -326,6 +394,9 @@ export interface FileRouteTypes {
     | '/(public)/_public/onboarding/booking'
     | '/(public)/_public/onboarding/payment'
     | '/(dashboard)/dashboard/appointments/'
+    | '/(dashboard)/dashboard/b2b-connect/'
+    | '/(dashboard)/dashboard/clinician-review/'
+    | '/(dashboard)/dashboard/feed/'
     | '/(dashboard)/dashboard/history/'
     | '/(dashboard)/dashboard/profile/'
     | '/(dashboard)/dashboard/records/'
@@ -416,6 +487,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof dashboardDashboardProfileRouteImport
       parentRoute: typeof dashboardDashboardRoute
     }
+    '/(dashboard)/dashboard/feed': {
+      id: '/(dashboard)/dashboard/feed'
+      path: '/feed'
+      fullPath: '/dashboard/feed'
+      preLoaderRoute: typeof dashboardDashboardFeedRouteImport
+      parentRoute: typeof dashboardDashboardRoute
+    }
+    '/(dashboard)/dashboard/clinician-review': {
+      id: '/(dashboard)/dashboard/clinician-review'
+      path: '/clinician-review'
+      fullPath: '/dashboard/clinician-review'
+      preLoaderRoute: typeof dashboardDashboardClinicianReviewRouteImport
+      parentRoute: typeof dashboardDashboardRoute
+    }
+    '/(dashboard)/dashboard/b2b-connect': {
+      id: '/(dashboard)/dashboard/b2b-connect'
+      path: '/b2b-connect'
+      fullPath: '/dashboard/b2b-connect'
+      preLoaderRoute: typeof dashboardDashboardB2bConnectRouteImport
+      parentRoute: typeof dashboardDashboardRoute
+    }
     '/(dashboard)/dashboard/appointments': {
       id: '/(dashboard)/dashboard/appointments'
       path: '/appointments'
@@ -493,6 +585,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof dashboardDashboardHistoryIndexRouteImport
       parentRoute: typeof dashboardDashboardRoute
     }
+    '/(dashboard)/dashboard/feed/': {
+      id: '/(dashboard)/dashboard/feed/'
+      path: '/'
+      fullPath: '/dashboard/feed/'
+      preLoaderRoute: typeof dashboardDashboardFeedIndexRouteImport
+      parentRoute: typeof dashboardDashboardFeedRoute
+    }
+    '/(dashboard)/dashboard/clinician-review/': {
+      id: '/(dashboard)/dashboard/clinician-review/'
+      path: '/'
+      fullPath: '/dashboard/clinician-review/'
+      preLoaderRoute: typeof dashboardDashboardClinicianReviewIndexRouteImport
+      parentRoute: typeof dashboardDashboardClinicianReviewRoute
+    }
+    '/(dashboard)/dashboard/b2b-connect/': {
+      id: '/(dashboard)/dashboard/b2b-connect/'
+      path: '/'
+      fullPath: '/dashboard/b2b-connect/'
+      preLoaderRoute: typeof dashboardDashboardB2bConnectIndexRouteImport
+      parentRoute: typeof dashboardDashboardB2bConnectRoute
+    }
     '/(dashboard)/dashboard/appointments/': {
       id: '/(dashboard)/dashboard/appointments/'
       path: '/'
@@ -547,6 +660,50 @@ const dashboardDashboardAppointmentsRouteChildren: dashboardDashboardAppointment
 const dashboardDashboardAppointmentsRouteWithChildren =
   dashboardDashboardAppointmentsRoute._addFileChildren(
     dashboardDashboardAppointmentsRouteChildren,
+  )
+
+interface dashboardDashboardB2bConnectRouteChildren {
+  dashboardDashboardB2bConnectIndexRoute: typeof dashboardDashboardB2bConnectIndexRoute
+}
+
+const dashboardDashboardB2bConnectRouteChildren: dashboardDashboardB2bConnectRouteChildren =
+  {
+    dashboardDashboardB2bConnectIndexRoute:
+      dashboardDashboardB2bConnectIndexRoute,
+  }
+
+const dashboardDashboardB2bConnectRouteWithChildren =
+  dashboardDashboardB2bConnectRoute._addFileChildren(
+    dashboardDashboardB2bConnectRouteChildren,
+  )
+
+interface dashboardDashboardClinicianReviewRouteChildren {
+  dashboardDashboardClinicianReviewIndexRoute: typeof dashboardDashboardClinicianReviewIndexRoute
+}
+
+const dashboardDashboardClinicianReviewRouteChildren: dashboardDashboardClinicianReviewRouteChildren =
+  {
+    dashboardDashboardClinicianReviewIndexRoute:
+      dashboardDashboardClinicianReviewIndexRoute,
+  }
+
+const dashboardDashboardClinicianReviewRouteWithChildren =
+  dashboardDashboardClinicianReviewRoute._addFileChildren(
+    dashboardDashboardClinicianReviewRouteChildren,
+  )
+
+interface dashboardDashboardFeedRouteChildren {
+  dashboardDashboardFeedIndexRoute: typeof dashboardDashboardFeedIndexRoute
+}
+
+const dashboardDashboardFeedRouteChildren: dashboardDashboardFeedRouteChildren =
+  {
+    dashboardDashboardFeedIndexRoute: dashboardDashboardFeedIndexRoute,
+  }
+
+const dashboardDashboardFeedRouteWithChildren =
+  dashboardDashboardFeedRoute._addFileChildren(
+    dashboardDashboardFeedRouteChildren,
   )
 
 interface dashboardDashboardProfileRouteChildren {
@@ -607,6 +764,9 @@ const dashboardDashboardScanRouteWithChildren =
 
 interface dashboardDashboardRouteChildren {
   dashboardDashboardAppointmentsRoute: typeof dashboardDashboardAppointmentsRouteWithChildren
+  dashboardDashboardB2bConnectRoute: typeof dashboardDashboardB2bConnectRouteWithChildren
+  dashboardDashboardClinicianReviewRoute: typeof dashboardDashboardClinicianReviewRouteWithChildren
+  dashboardDashboardFeedRoute: typeof dashboardDashboardFeedRouteWithChildren
   dashboardDashboardProfileRoute: typeof dashboardDashboardProfileRouteWithChildren
   dashboardDashboardRecordsRoute: typeof dashboardDashboardRecordsRouteWithChildren
   dashboardDashboardResultRoute: typeof dashboardDashboardResultRouteWithChildren
@@ -618,6 +778,11 @@ interface dashboardDashboardRouteChildren {
 const dashboardDashboardRouteChildren: dashboardDashboardRouteChildren = {
   dashboardDashboardAppointmentsRoute:
     dashboardDashboardAppointmentsRouteWithChildren,
+  dashboardDashboardB2bConnectRoute:
+    dashboardDashboardB2bConnectRouteWithChildren,
+  dashboardDashboardClinicianReviewRoute:
+    dashboardDashboardClinicianReviewRouteWithChildren,
+  dashboardDashboardFeedRoute: dashboardDashboardFeedRouteWithChildren,
   dashboardDashboardProfileRoute: dashboardDashboardProfileRouteWithChildren,
   dashboardDashboardRecordsRoute: dashboardDashboardRecordsRouteWithChildren,
   dashboardDashboardResultRoute: dashboardDashboardResultRouteWithChildren,

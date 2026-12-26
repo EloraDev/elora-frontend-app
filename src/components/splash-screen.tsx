@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Loader2 } from "lucide-react"
+import { BrandLogo } from "./brand/BrandLogo"
 
 export function SplashScreen() {
   const [progress, setProgress] = useState(0)
@@ -59,8 +60,8 @@ export function SplashScreen() {
       <div className="text-center space-y-12 max-w-sm relative z-10">
         {/* Main Logo */}
         <div className="relative">
-          <div className="w-32 h-32 mx-auto bg-white/20 backdrop-blur-sm rounded-3xl flex items-center justify-center shadow-2xl border border-white/30">
-            <span className="text-white font-bold text-6xl tracking-tight">E</span>
+          <div className="w-32 h-32 mx-auto bg-white rounded-3xl flex items-center justify-center shadow-2xl border border-white/30 p-5">
+            <BrandLogo className="h-full w-full object-contain" />
           </div>
 
           {/* Animated rings around logo */}

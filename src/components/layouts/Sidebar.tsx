@@ -2,14 +2,18 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { cn } from "../../lib/utils";
 import {
   Home,
-  Brain,
+  Camera,
   Calendar,
+  ClipboardCheck,
+  Building2,
+  PlaySquare,
   FileText,
   User,
   LogOut,
 } from "lucide-react";
 import type { LoginUser } from "../../features/auth/types";
 import { useAuth } from "../../providers/auth.provider";
+import { BrandLogo } from "../brand/BrandLogo";
 
 interface SidebarProps {
   user?: LoginUser;
@@ -23,9 +27,24 @@ const navItems = [
     icon: Home,
   },
   {
-    name: "AI Diagnosis",
+    name: "Feed",
+    href: "/dashboard/feed",
+    icon: PlaySquare,
+  },
+  {
+    name: "Skin Check-In",
     href: "/dashboard/scan",
-    icon: Brain,
+    icon: Camera,
+  },
+  {
+    name: "Clinician Review",
+    href: "/dashboard/clinician-review",
+    icon: ClipboardCheck,
+  },
+  {
+    name: "B2B & Connect",
+    href: "/dashboard/b2b-connect",
+    icon: Building2,
   },
   {
     name: "Consultations",
@@ -66,11 +85,7 @@ export const Sidebar = ({ user, className }: SidebarProps) => {
       {/* Logo */}
       <div className="border-b border-gray-100 p-6">
         <Link to="/dashboard" className="flex items-center gap-2">
-          <img
-            src="/img/icons/elora-logo.svg"
-            alt="Elora Logo"
-            className="h-8"
-          />
+          <BrandLogo className="h-8 w-auto" />
         </Link>
       </div>
 
@@ -124,7 +139,7 @@ export const Sidebar = ({ user, className }: SidebarProps) => {
       <div className="border-t border-gray-100 p-4">
         <button
           onClick={() => logout()}
-          className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-(--color-slate) transition-all hover:bg-red-50 hover:text-red-600"
+          className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-(--color-slate) transition-colors hover:bg-red-50 hover:text-red-600"
         >
           <LogOut className="w-5 h-5 shrink-0" />
           <span>Logout</span>

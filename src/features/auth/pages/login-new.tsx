@@ -9,6 +9,7 @@ import { Label } from "../../../components/ui/label";
 import { loginSchema } from "../schemas";
 import { useLoginMutation } from "../api/mutations";
 import type { z } from "zod";
+import { BrandLogo } from "../../../components/brand/BrandLogo";
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
@@ -63,11 +64,7 @@ export const LoginPageNew = () => {
           </div>
 
           <div className="flex items-center gap-4">
-            <img
-              src="/img/icons/elora-logo.svg"
-              alt="Elora Logo"
-              className="h-10 brightness-0 invert"
-            />
+            <BrandLogo className="h-10 w-auto brightness-0 invert" />
             <p className="text-white/80 text-sm max-w-xs">
               AI-powered dermatology care that's smarter, faster, and more accessible
             </p>

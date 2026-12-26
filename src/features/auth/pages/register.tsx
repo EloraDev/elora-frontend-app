@@ -16,6 +16,7 @@ import {
 import { registerSchema } from "../schemas";
 import { useRegisterMutation } from "../api/mutations";
 import type { z } from "zod";
+import { BrandLogo } from "../../../components/brand/BrandLogo";
 
 type RegisterFormData = z.infer<typeof registerSchema>;
 
@@ -88,11 +89,7 @@ export const RegisterPage = () => {
           </div>
 
           <div className="flex items-center gap-4">
-            <img
-              src="/img/icons/elora-logo.svg"
-              alt="Elora Logo"
-              className="h-10 brightness-0 invert"
-            />
+            <BrandLogo className="h-10 w-auto brightness-0 invert" />
             <p className="text-white/80 text-sm max-w-xs">
               AI-powered dermatology that's accessible and inclusive for everyone
             </p>

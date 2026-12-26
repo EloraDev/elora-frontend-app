@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "../../../components/ui/button";
+import { BrandLogo } from "../../../components/brand/BrandLogo";
 
 const navItems = [
   {
@@ -29,12 +30,7 @@ function Header() {
     <header className="mt-[31px] mb-[21px] px-5 xl:px-12.5">
       <nav className="mx-auto flex w-full max-w-335 flex-wrap items-center justify-between">
         <Link to="/">
-          <img
-            src="/img/icons/elora-logo.svg"
-            alt="Elora Logo"
-            width={74}
-            height={26}
-          />
+          <BrandLogo className="h-[26px] w-[74px]" />
         </Link>
 
         <ul className="hidden flex-wrap items-center gap-x-12.5 rounded-[122px] bg-(--color-peach-lightest) px-[31px] py-3.5 text-sm leading-[100%] tracking-[0px] text-black sm:flex">
